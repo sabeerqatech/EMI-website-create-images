@@ -280,6 +280,13 @@
       }
     }
 
+    /* Section scroll clearance on mobile/tablet so fixed headers never overlap headings */
+    @media (max-width: 1023px) {
+      section[id], article[id] {
+        scroll-margin-top: 5.75rem;
+      }
+    }
+
     /* Section 1: Hero Slider Styles */
     .hero-slider-viewport {
       position: relative;
@@ -4830,6 +4837,30 @@
       if (window.innerWidth >= 1024 && typeof closeMobileDrawer === 'function') {
         closeMobileDrawer();
       }
+      const anyModalOpen = ['productDetailModal', 'enquirySentPopupModal', 'enquiryErrorPopupModal', 'galleryLightboxModal', 'certificateZoomModal']
+        .some(id => {
+          const el = document.getElementById(id);
+          return el && !el.classList.contains('hidden');
+        });
+      if (!anyModalOpen) {
+        document.body.style.overflow = '';
+      }
+    }, { passive: true });
+
+    window.addEventListener('orientationchange', () => {
+      setTimeout(() => {
+        if (window.innerWidth >= 1024 && typeof closeMobileDrawer === 'function') {
+          closeMobileDrawer();
+        }
+        const anyModalOpen = ['productDetailModal', 'enquirySentPopupModal', 'enquiryErrorPopupModal', 'galleryLightboxModal', 'certificateZoomModal']
+          .some(id => {
+            const el = document.getElementById(id);
+            return el && !el.classList.contains('hidden');
+          });
+        if (!anyModalOpen) {
+          document.body.style.overflow = '';
+        }
+      }, 150);
     }, { passive: true });
 
     // Clean, single-path delegated router for About Us, Our Products, and section links
