@@ -132,6 +132,8 @@
     };
     function handleGalleryImageError(imgEl) {
       if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
+      if (window.handleDoorHoodTrimImgError && window.handleDoorHoodTrimImgError(imgEl)) return;
+      if (window.handleGallery29ImgError && window.handleGallery29ImgError(imgEl)) return;
       imgEl.dataset.fallbackApplied = 'true';
       imgEl.onerror = null;
       // Preserve the original image URL without swapping to an unrelated facility photo
@@ -145,7 +147,8 @@
       'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Door%20Hood%20Trim.png',
       'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Door%20Hood%20Trims_%20Product%20and%20Installation.png',
       'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Door%20Hood%20Trim_%20Product%20and%20Installation.png',
-      'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/door%20hood%20trim.png'
+      'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/door%20hood%20trim.png',
+      'https://easternmetalindustries.com/wp-content/uploads/2025/11/20-1.png'
     ]);
     window.handleDoorHoodTrimImgError = function (imgEl) {
       if (!imgEl || !imgEl.src || imgEl.dataset.doorHoodTried === 'all') return false;
@@ -164,6 +167,81 @@
         return true;
       }
       imgEl.dataset.doorHoodTried = 'all';
+      return false;
+    };
+
+    // Permanent multi-candidate resolver for 29-1.png (handles upload folder/path variations cleanly)
+    window.GALLERY_29_IMG_CANDIDATES = Object.freeze([
+      'https://easternmetalindustries.com/wp-content/uploads/2025/11/29-1.png',
+      'https://easternmetalindustries.com/wp-content/uploads/2025/11/29-1.jpg',
+      'https://easternmetalindustries.com/wp-content/uploads/2025/11/29-1.jpeg',
+      'https://easternmetalindustries.com/wp-content/uploads/2025/11/29.png',
+      'https://easternmetalindustries.com/wp-content/uploads/2026/02/320.png',
+      'https://easternmetalindustries.com/wp-content/uploads/2025/11/10-1.png'
+    ]);
+    window.handleGallery29ImgError = function (imgEl) {
+      if (!imgEl || !imgEl.src || imgEl.dataset.img29Tried === 'all') return false;
+      const is29 = /\/29(-1)?\.(png|jpe?g|webp)$/i.test(imgEl.src) || imgEl.dataset.img29Tried;
+      if (!is29) return false;
+      const tried = imgEl.dataset.img29Tried || '';
+      const next = window.GALLERY_29_IMG_CANDIDATES.find(
+        u => u !== imgEl.src && !tried.includes(u)
+      );
+      if (next) {
+        imgEl.dataset.img29Tried = tried + '|' + imgEl.src;
+        imgEl.src = next;
+        return true;
+      }
+      imgEl.dataset.img29Tried = 'all';
+      return false;
+    };
+
+    // Permanent fallback generator for any of the 75 gallery images across WP uploads and GitHub paths
+    window.handleAnyGalleryImageRetry = function (imgEl) {
+      if (!imgEl) return false;
+      if (window.handleDoorHoodTrimImgError && window.handleDoorHoodTrimImgError(imgEl)) return true;
+      if (window.handleGallery29ImgError && window.handleGallery29ImgError(imgEl)) return true;
+
+      const currentSrc = imgEl.currentSrc || imgEl.src || '';
+      if (!currentSrc || imgEl.dataset.all75Tried === 'all') return false;
+
+      const tried = new Set((imgEl.dataset.all75Tried || '').split('|').filter(Boolean));
+      tried.add(currentSrc);
+
+      const candidates = [];
+      if (currentSrc.includes('github.com/') && currentSrc.includes('/blob/')) {
+        candidates.push(
+          currentSrc
+            .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+            .replace('/blob/', '/')
+            .replace(/\?raw=true$/i, '')
+        );
+      }
+      if (currentSrc.includes('raw.githubusercontent.com/')) {
+        candidates.push(currentSrc + (currentSrc.includes('?') ? '&' : '?') + 'raw=true');
+      }
+      if (/-scaled\.(jpe?g|png|webp)$/i.test(currentSrc)) {
+        candidates.push(currentSrc.replace(/-scaled\.(jpe?g|png|webp)$/i, '.$1'));
+      }
+      if (/\.(png)$/i.test(currentSrc)) {
+        candidates.push(currentSrc.replace(/\.png$/i, '.jpg'));
+        candidates.push(currentSrc.replace(/\.png$/i, '.jpeg'));
+      } else if (/\.(jpe?g)$/i.test(currentSrc)) {
+        candidates.push(currentSrc.replace(/\.(jpe?g)$/i, '.png'));
+      }
+      candidates.push(
+        'https://easternmetalindustries.com/wp-content/uploads/2025/11/57E99DC0-10E7-4555-BD99-9D74432570AF-1-scaled.jpeg',
+        'https://easternmetalindustries.com/wp-content/uploads/2025/11/6668C5C8-475E-4975-BC96-EB5C3D36FC81-scaled.jpeg'
+      );
+
+      const nextUrl = candidates.find(u => u && !tried.has(u));
+      if (nextUrl) {
+        imgEl.dataset.all75Tried = Array.from(tried).join('|');
+        imgEl.src = nextUrl;
+        return true;
+      }
+
+      imgEl.dataset.all75Tried = 'all';
       return false;
     };
   </script>
@@ -3884,6 +3962,7 @@
           delete slot.img.dataset.doorHoodTried;
           slot.img.onerror = function () {
             if (window.handleDoorHoodTrimImgError(this)) return;
+            if (window.handleGallery29ImgError(this)) return;
             if (typeof applySingleSkinPic2Fallback === 'function' && applySingleSkinPic2Fallback(this)) return;
             if (this.src.includes('-768x481.png')) {
               this.onerror = null;
@@ -4342,7 +4421,7 @@
           return `
             <button type="button" onclick="openGalleryLightbox(${idx})" aria-label="View ${safeCap}" class="group text-left rounded-xl border border-slate-200 hover:border-corpblue bg-lightbg overflow-hidden shadow-sm hover:shadow-md transition flex flex-col focus:outline-none focus:ring-2 focus:ring-accent">
               <div class="aspect-[4/3] w-full bg-white overflow-hidden relative">
-                <img src="${slide.url}" alt="${safeCap}" loading="lazy" decoding="async" onerror="handleGalleryImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <img src="${slide.url}" alt="${safeCap}" loading="lazy" decoding="async" onerror="if(window.handleAnyGalleryImageRetry(this))return;handleGalleryImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                 <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-deepnavy/80 text-white text-[10px] font-bold tabular-nums">${String(idx + 1).padStart(2, '0')}</span>
               </div>
               <div class="p-2.5 bg-white flex-1 flex items-center justify-between gap-1.5">
@@ -4361,7 +4440,7 @@
           return `
             <button type="button" onclick="openGalleryLightbox(${idx})" aria-label="View ${safeCap}" class="group text-left rounded-xl border border-slate-200 hover:border-corpblue bg-white overflow-hidden shadow-sm hover:shadow-lg transition flex flex-col focus:outline-none focus:ring-2 focus:ring-accent">
               <div class="aspect-[4/3] w-full bg-lightbg overflow-hidden relative">
-                <img src="${slide.url}" alt="${safeCap}" loading="lazy" decoding="async" onerror="handleGalleryImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <img src="${slide.url}" alt="${safeCap}" loading="lazy" decoding="async" onerror="if(window.handleAnyGalleryImageRetry(this))return;handleGalleryImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                 <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-deepnavy/85 text-accent text-[10px] font-extrabold">Zoom ↗</span>
               </div>
               <div class="p-3 bg-white flex-1">
@@ -4387,6 +4466,13 @@
 
       isLightboxZoomed = false;
       if (imgEl) {
+        delete imgEl.dataset.doorHoodTried;
+        delete imgEl.dataset.img29Tried;
+        delete imgEl.dataset.all75Tried;
+        imgEl.onerror = function () {
+          if (window.handleAnyGalleryImageRetry(this)) return;
+          handleGalleryImageError(this);
+        };
         imgEl.style.transform = 'scale(1)';
         imgEl.classList.remove('cursor-zoom-out');
         imgEl.classList.add('cursor-zoom-in');
