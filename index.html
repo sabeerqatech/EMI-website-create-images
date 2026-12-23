@@ -12,6 +12,10 @@
   <meta name="geo.placename" content="Al Ain, Abu Dhabi, United Arab Emirates" />
   <meta name="geo.position" content="24.1302;55.8023" />
   <meta name="ICBM" content="24.1302, 55.8023" />
+  <meta name="theme-color" content="#10243A" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="icon" type="image/png" href="https://easternmetalindustries.com/wp-content/uploads/2022/09/EMI-LOGO-1-1.png" />
+  <link rel="apple-touch-icon" href="https://easternmetalindustries.com/wp-content/uploads/2022/09/EMI-LOGO-1-1.png" />
   <link rel="canonical" href="https://easternmetalindustries.com/" />
   <link rel="alternate" hreflang="en" href="https://easternmetalindustries.com/" />
   <link rel="alternate" hreflang="x-default" href="https://easternmetalindustries.com/" />
@@ -24,6 +28,8 @@
   <meta property="og:title" content="Eastern Metal Industries – Sole Proprietorship L.L.C. | Al Ain, UAE" />
   <meta property="og:description" content="ISO 9001:2015, ISO 14001:2015, and ISO 45001:2018 certified manufacturer of insulated panel systems, metal roofing, cladding, floor decking, Z & C purlins, and structural steel products in Al Ain, UAE." />
   <meta property="og:image" content="https://easternmetalindustries.com/wp-content/uploads/2025/11/57E99DC0-10E7-4555-BD99-9D74432570AF-1-scaled.jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="800" />
   <meta property="og:image:alt" content="Eastern Metal Industries manufacturing facility and stockyard in Al Ain, UAE" />
 
   <!-- Twitter Card Metadata -->
@@ -31,6 +37,7 @@
   <meta name="twitter:title" content="Eastern Metal Industries – Sole Proprietorship L.L.C. | Al Ain, UAE" />
   <meta name="twitter:description" content="ISO certified manufacturer and supplier of insulated sandwich panels, cold room panels, metal roofing, cladding, floor decking, and structural steel in Al Ain, UAE." />
   <meta name="twitter:image" content="https://easternmetalindustries.com/wp-content/uploads/2025/11/57E99DC0-10E7-4555-BD99-9D74432570AF-1-scaled.jpeg" />
+  <meta name="twitter:image:alt" content="Eastern Metal Industries manufacturing facility and stockyard in Al Ain, UAE" />
 
   <!-- Structured Data (JSON-LD) for Google Rich Results & Local SEO -->
   <script type="application/ld+json">
@@ -116,18 +123,17 @@
         "@type": "ItemList",
         "@id": "https://easternmetalindustries.com/#product-catalog",
         "name": "Eastern Metal Industries Product Categories",
-        "numberOfItems": 10,
+        "numberOfItems": 9,
         "itemListElement": [
-          { "@type": "ListItem", "position": 1, "name": "Roofing & Cladding" },
-          { "@type": "ListItem", "position": 2, "name": "Insulated Panels" },
-          { "@type": "ListItem", "position": 3, "name": "Floor Decking Profile" },
-          { "@type": "ListItem", "position": 4, "name": "Hot Rolled Steel Building" },
-          { "@type": "ListItem", "position": 5, "name": "G.I Sheets" },
-          { "@type": "ListItem", "position": 6, "name": "Panel Related Products" },
-          { "@type": "ListItem", "position": 7, "name": "Flashings" },
-          { "@type": "ListItem", "position": 8, "name": "Accessories" },
-          { "@type": "ListItem", "position": 9, "name": "Z & C Purlins" },
-          { "@type": "ListItem", "position": 10, "name": "Pipe and Tubes" }
+          { "@type": "ListItem", "position": 1, "name": "Roofing & Cladding", "url": "https://easternmetalindustries.com/#products" },
+          { "@type": "ListItem", "position": 2, "name": "Insulated Panels", "url": "https://easternmetalindustries.com/#products" },
+          { "@type": "ListItem", "position": 3, "name": "Floor Decking Profile", "url": "https://easternmetalindustries.com/#products" },
+          { "@type": "ListItem", "position": 4, "name": "Hot Rolled Steel Building", "url": "https://easternmetalindustries.com/#products" },
+          { "@type": "ListItem", "position": 5, "name": "Panel Related Products", "url": "https://easternmetalindustries.com/#products" },
+          { "@type": "ListItem", "position": 6, "name": "Flashings", "url": "https://easternmetalindustries.com/#products" },
+          { "@type": "ListItem", "position": 7, "name": "Accessories", "url": "https://easternmetalindustries.com/#products" },
+          { "@type": "ListItem", "position": 8, "name": "Z & C Purlins", "url": "https://easternmetalindustries.com/#products" },
+          { "@type": "ListItem", "position": 9, "name": "Pipe and Tubes", "url": "https://easternmetalindustries.com/#products" }
         ]
       }
     ]
@@ -509,14 +515,9 @@
       transform: translateY(-3px);
     }
     .cap-card-01.is-selected {
-      background-color: #102B46;
-      background-image:
-        linear-gradient(135deg, rgba(16, 43, 70, 0.96) 0%, rgba(23, 74, 112, 0.94) 100%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.11) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.11) 1px, transparent 1px);
-      background-size: 100% 100%, 20px 20px, 20px 20px;
+      background: linear-gradient(145deg, #FFFFFF 0%, #EEF2F6 62%, #FDEBD9 100%);
       border: 2px solid #D97724;
-      box-shadow: 0 18px 38px -10px rgba(217, 119, 36, 0.34);
+      box-shadow: 0 18px 38px -10px rgba(217, 119, 36, 0.36);
       transform: translateY(-4px);
     }
 
@@ -711,18 +712,18 @@
 
           <!-- Our Products Dropdown -->
           <div id="desktopProductsDropdown" class="relative group">
-            <a href="#products" role="button" onclick="navigateToHomeSection(event, 'products', 'all'); return false;" class="px-3 py-2 rounded-md hover:text-corpblue hover:bg-lightbg inline-flex items-center gap-1 transition cursor-pointer">
+            <a href="#all-products" role="button" onclick="openAllProductsPage(event); return false;" class="px-3 py-2 rounded-md hover:text-corpblue hover:bg-lightbg inline-flex items-center gap-1 transition cursor-pointer">
               <span>Our Products</span>
               <svg class="w-4 h-4 opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </a>
             <div class="dropdown-panel absolute left-0 top-full pt-1 w-64 z-50">
               <div class="bg-white rounded-lg shadow-xl border border-slate-200 py-2">
-                <a href="#all-products" onclick="openAllProductsPage(event); return false;" class="block px-4 py-2 font-bold text-corpblue bg-lightbg/60 hover:bg-lightbg hover:text-accent border-b border-slate-100">Explore All Products (57) →</a>
-                <a href="#products" onclick="navigateToHomeSection(event, 'products', 'insulated'); return false;" class="block px-4 py-2 hover:bg-lightbg hover:text-corpblue">Insulated Panels (Roof, Wall &amp; Cold Room)</a>
-                <a href="#products" onclick="navigateToHomeSection(event, 'products', 'roofing'); return false;" class="block px-4 py-2 hover:bg-lightbg hover:text-corpblue">Single-Skin &amp; Cladding Sheets</a>
-                <a href="#products" onclick="navigateToHomeSection(event, 'products', 'structural'); return false;" class="block px-4 py-2 hover:bg-lightbg hover:text-corpblue">Floor Decking &amp; Z &amp; C Purlins</a>
-                <a href="#products" onclick="navigateToHomeSection(event, 'products', 'structural'); return false;" class="block px-4 py-2 hover:bg-lightbg hover:text-corpblue">Steel Sheets &amp; Hot Rolled Buildings</a>
-                <a href="#products" onclick="navigateToHomeSection(event, 'products', 'accessories'); return false;" class="block px-4 py-2 hover:bg-lightbg hover:text-corpblue">Flashings, Trims &amp; Accessories</a>
+                <a href="#all-products" onclick="openAllProductsPage(event); return false;" class="block px-4 py-2 font-bold text-corpblue bg-lightbg/60 hover:bg-lightbg hover:text-accent border-b border-slate-100">Explore All Products</a>
+                <a href="#products" onclick="navigateToHomeSection(event, 'products', 'insulated'); return false;" class="block px-4 py-2 hover:bg-lightbg hover:text-corpblue">Insulated Panels</a>
+                <a href="#products" onclick="navigateToHomeSection(event, 'products', 'roofing'); return false;" class="block px-4 py-2 hover:bg-lightbg hover:text-corpblue">Roofing &amp; Cladding</a>
+                <a href="#products" onclick="navigateToHomeSection(event, 'products', 'hot-rolled'); return false;" class="block px-4 py-2 hover:bg-lightbg hover:text-corpblue">Hot Rolled Steel Building</a>
+                <a href="#products" onclick="navigateToHomeSection(event, 'products', 'purlins'); return false;" class="block px-4 py-2 hover:bg-lightbg hover:text-corpblue">Z &amp; C Purlins</a>
+                <a href="#products" onclick="navigateToHomeSection(event, 'products', 'accessories'); return false;" class="block px-4 py-2 hover:bg-lightbg hover:text-corpblue">Accessories</a>
               </div>
             </div>
           </div>
@@ -770,9 +771,9 @@
           <div class="px-3 py-1.5 text-xs uppercase tracking-wider text-steel">Explore Homepage</div>
           <a href="#company-intro" onclick="navigateToHomeSection(event, 'company-intro')" class="mobile-nav-link min-h-[44px] flex items-center px-5 py-2 rounded-lg hover:bg-lightbg">Company Introduction</a>
           <a href="#why-choose-emi" onclick="navigateToHomeSection(event, 'why-choose-emi')" class="mobile-nav-link min-h-[44px] flex items-center px-5 py-2 rounded-lg hover:bg-lightbg">Why Choose EMI</a>
-          <a href="#products" onclick="navigateToHomeSection(event, 'products', 'all')" class="mobile-nav-link min-h-[44px] flex items-center px-5 py-2 rounded-lg hover:bg-lightbg font-bold text-corpblue">Our Products</a>
+          <a href="#all-products" onclick="openAllProductsPage(event)" class="mobile-nav-link min-h-[44px] flex items-center px-5 py-2 rounded-lg hover:bg-lightbg font-bold text-corpblue">Our Products</a>
           <a href="#home-gallery" onclick="navigateToHomeSection(event, 'home-gallery')" class="mobile-nav-link min-h-[44px] flex items-center px-5 py-2 rounded-lg hover:bg-lightbg">Photo Gallery</a>
-          <a href="#all-products" onclick="openAllProductsPage(event)" class="mobile-nav-link min-h-[44px] flex items-center px-5 py-2 rounded-lg bg-lightbg text-corpblue font-bold hover:text-accent">Explore All Products (57) →</a>
+          <a href="#all-products" onclick="openAllProductsPage(event)" class="mobile-nav-link min-h-[44px] flex items-center px-5 py-2 rounded-lg bg-lightbg text-corpblue font-bold hover:text-accent">Explore All Products →</a>
           <a href="#capabilities" onclick="navigateToHomeSection(event, 'capabilities')" class="mobile-nav-link min-h-[44px] flex items-center px-5 py-2 rounded-lg hover:bg-lightbg">Manufacturing Capabilities</a>
           <a href="#certifications" onclick="navigateToHomeSection(event, 'certifications')" class="mobile-nav-link min-h-[44px] flex items-center px-5 py-2 rounded-lg hover:bg-lightbg">Quality &amp; Certifications</a>
           <a href="#industries" onclick="navigateToHomeSection(event, 'industries')" class="mobile-nav-link min-h-[44px] flex items-center px-5 py-2 rounded-lg hover:bg-lightbg">Industries We Serve</a>
@@ -799,14 +800,14 @@
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
           <span>Back to Home</span>
         </button>
-        <span class="text-xs font-bold uppercase tracking-widest text-corpblue">10 Product Categories • 57 Products</span>
+        <span class="text-xs font-bold uppercase tracking-widest text-corpblue">Product Portfolio</span>
       </div>
 
       <div class="bg-navy text-white rounded-xl p-6 sm:p-8 shadow-md border-l-4 border-accent">
         <div class="text-xs font-bold uppercase tracking-widest text-accent mb-1.5">Eastern Metal Industries – Product Directory</div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Complete Metal Building &amp; Panel Portfolio</h1>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Complete Metal Building &amp; Panel Portfolio</h2>
         <p class="text-sm text-slate-200 mt-2 max-w-3xl leading-relaxed">
-          Complete listing of all 57 manufactured and supplied metal building products organized across 10 categories. Tap any product name to view specifications or request a quotation.
+          Complete listing of all manufactured and supplied metal building products. Use Details to view specifications or Quote to request a quotation.
         </p>
       </div>
 
@@ -838,7 +839,7 @@
       <div id="aboutDirectoryPanel" class="bg-white rounded-2xl shadow-2xl border border-slate-200 p-7 sm:p-10 mb-6">
         <div class="border-b border-slate-200 pb-4 mb-6">
           <div class="text-xs font-bold uppercase tracking-widest text-accent mb-1">About Us</div>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">Explore Eastern Metal Industries</h1>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-navy tracking-tight">Explore Eastern Metal Industries</h2>
           <p class="text-sm text-slate-600 mt-1">Select any section below to view detailed company information.</p>
         </div>
 
@@ -904,9 +905,9 @@
       <article id="about-overview" data-about-view="about-overview" class="about-view-panel bg-white rounded-2xl shadow-2xl border border-slate-200 p-7 sm:p-12 space-y-6 text-slate-700">
         <div class="border-b border-slate-200 pb-5">
           <div class="text-xs font-bold uppercase tracking-widest text-accent mb-2">About Us Overview</div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight mb-2">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight mb-2">
             About Eastern Metal Industries
-          </h1>
+          </h2>
           <p class="text-lg sm:text-xl font-bold text-corpblue">
             Your Trusted Partner in Metal Building Solutions
           </p>
@@ -960,9 +961,9 @@
       <article id="emi-profile" data-about-view="emi-profile" class="about-view-panel hidden bg-white rounded-2xl shadow-2xl border border-slate-200 p-7 sm:p-12 space-y-7 text-slate-700">
         <div class="border-b border-slate-200 pb-6 space-y-3">
           <div class="text-xs font-bold uppercase tracking-widest text-accent">EMI Profile</div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
             About Eastern Metal Industries
-          </h1>
+          </h2>
           <p class="text-lg sm:text-xl font-bold text-corpblue">
             Engineering Quality. Building Confidence.
           </p>
@@ -1014,9 +1015,9 @@
       <article id="qhse-policy" data-about-view="qhse-policy" class="about-view-panel hidden bg-white rounded-2xl shadow-2xl border border-slate-200 p-7 sm:p-12 space-y-7 text-slate-700">
         <div class="border-b border-slate-200 pb-6 space-y-3">
           <div class="text-xs font-bold uppercase tracking-widest text-accent">Quality, Health, Safety &amp; Environment</div>
-          <h1 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy tracking-tight">
             QHSE Policy
-          </h1>
+          </h2>
           <p class="text-lg sm:text-xl font-bold text-corpblue">
             Quality, Health, Safety &amp; Environment
           </p>
@@ -1227,6 +1228,34 @@
     </div>
   </div>
 
+  <!-- Product-Scoped Image Viewer Modal (Shows ONLY images of the currently opened product) -->
+  <div id="productImageViewerModal" onclick="if(event.target === this) closeProductImageViewer()" class="fixed inset-0 z-[60] hidden bg-[#0A1726]/95 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6 safe-modal-pad overflow-hidden select-none" role="dialog" aria-modal="true" aria-label="Product Image Viewer">
+    <div class="max-w-5xl w-full mx-auto flex items-center justify-between gap-2 text-white shrink-0">
+      <div id="productViewerCounter" class="text-xs sm:text-sm font-bold text-[#D97724] tabular-nums">1 / 1</div>
+      <button type="button" onclick="closeProductImageViewer()" aria-label="Close Product Image Viewer" class="min-h-[44px] inline-flex items-center gap-1.5 bg-white/10 hover:bg-[#D97724] text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-lg border border-white/20 transition">
+        <span>Close ✕</span>
+      </button>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center my-2 sm:my-3 min-h-0 overflow-hidden">
+      <button type="button" id="productViewerPrevBtn" onclick="prevProductViewerSlide()" aria-label="Previous Product Image" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#102B46]/90 hover:bg-[#D97724] text-white flex items-center justify-center border border-white/20 shadow-lg transition shrink-0 z-10 mr-1.5 sm:mr-4">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+      </button>
+
+      <div id="productViewerStage" class="flex-1 h-full flex items-center justify-center min-w-0 overflow-hidden px-1">
+        <img id="productViewerMainImg" src="" alt="" decoding="async" class="max-h-[68dvh] sm:max-h-[76vh] max-w-full w-auto h-auto object-contain rounded-xl shadow-2xl border border-white/10" />
+      </div>
+
+      <button type="button" id="productViewerNextBtn" onclick="nextProductViewerSlide()" aria-label="Next Product Image" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#102B46]/90 hover:bg-[#D97724] text-white flex items-center justify-center border border-white/20 shadow-lg transition shrink-0 z-10 ml-1.5 sm:ml-4">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+
+    <div class="max-w-4xl w-full mx-auto text-center text-white px-2 shrink-0">
+      <div id="productViewerCaption" class="font-bold text-xs sm:text-base text-slate-100 truncate"></div>
+    </div>
+  </div>
+
   <!-- Full-Screen Lightbox Modal for Gallery -->
   <div id="galleryLightboxModal" onclick="if(event.target === this) closeGalleryLightbox()" class="fixed inset-0 z-50 hidden bg-[#0A1726]/95 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6 safe-modal-pad overflow-hidden select-none" role="dialog" aria-modal="true" aria-label="Full Screen Gallery Viewer">
     <div class="max-w-6xl w-full mx-auto flex items-center justify-between gap-2 text-white shrink-0">
@@ -1271,7 +1300,7 @@
         <!-- Slide 1: Left-Aligned Corporate Introduction -->
         <article class="hero-slide active" role="group" aria-roledescription="slide" aria-label="Slide 1 of 6: Company Introduction" aria-hidden="false">
           <img
-            src="https://easternmetalindustries.com/wp-content/uploads/2025/11/57E99DC0-10E7-4555-BD99-9D74432570AF-1-scaled.jpeg"
+            src="https://github.com/sabeerqatech/EMI-website-create-images/blob/main/homepage%20design%20sandwich%20panel%20factory.jpeg?raw=true"
             alt="Eastern Metal Industries manufacturing facility and stockyard in Al Ain, UAE"
             fetchpriority="high"
             decoding="async"
@@ -1308,7 +1337,7 @@
         <!-- Slide 2: Centered Architectural Statement – Insulated Panels -->
         <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="Slide 2 of 6: Insulated Panels" aria-hidden="true">
           <img
-            src="https://easternmetalindustries.com/wp-content/uploads/2025/11/6668C5C8-475E-4975-BC96-EB5C3D36FC81-scaled.jpeg"
+            src="https://github.com/sabeerqatech/EMI-website-create-images/blob/main/INSIDE%20FACTORY%20IMAGE.jpeg?raw=true"
             alt="Insulated composite sandwich panels manufactured at Eastern Metal Industries"
             loading="lazy"
             decoding="async"
@@ -1770,6 +1799,8 @@
           </div>
         </div>
 
+        <div id="dynamicCategoryCardsGrid" class="hidden grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-10"></div>
+
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-lightbg rounded-xl px-6 py-5 border">
           <div class="text-center sm:text-left">
             <div class="text-xs font-bold uppercase tracking-widest text-corpblue">Full Product Directory</div>
@@ -1838,11 +1869,11 @@
               <span class="cap-badge w-8 h-8 rounded-full bg-[#D97724] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-md">01</span>
               <span class="cap-status text-[10px] font-extrabold uppercase tracking-widest text-[#D97724]">Selected</span>
             </div>
-            <h3 class="cap-title text-base font-extrabold text-white">Engineering &amp; Estimation</h3>
-            <p class="cap-desc text-sm text-slate-100 leading-relaxed mt-1">
+            <h3 class="cap-title text-base font-extrabold text-[#102B46]">Engineering &amp; Estimation</h3>
+            <p class="cap-desc text-sm text-slate-700 leading-relaxed mt-1">
               Material take-offs from structural drawings, custom panel length scheduling, flashing details, and technical submittals tailored to consultant approvals.
             </p>
-            <div class="mt-3 h-1 w-full bg-white/15 rounded-full overflow-hidden">
+            <div class="mt-3 h-1 w-full bg-[#102B46]/15 rounded-full overflow-hidden">
               <div class="cap-meter h-full w-full bg-[#D97724]"></div>
             </div>
           </div>
@@ -2483,7 +2514,7 @@
   <!-- Consistent Footer -->
   <footer class="bg-deepnavy text-slate-300 pt-14 pb-8 border-t border-white/10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10 text-xs sm:text-sm">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 pb-10 border-b border-white/10 text-xs sm:text-sm">
         <div class="space-y-3">
           <div class="inline-flex items-center bg-white rounded-lg px-3.5 py-2 shadow-sm max-w-[210px]">
             <img src="https://easternmetalindustries.com/wp-content/uploads/2022/09/EMI-LOGO-1-1.png" alt="Eastern Metal Industries Logo" loading="lazy" decoding="async" class="h-11 w-auto object-contain" onerror="this.parentElement.classList.add('hidden');" />
@@ -2499,18 +2530,10 @@
           <div><a href="#home" onclick="closeAboutPage(); closeAllProductsPage()" class="hover:text-accent transition">Home</a></div>
           <div><a href="#about-overview" onclick="openAboutPage(event, 'about-overview')" class="hover:text-accent transition">About Us</a></div>
           <div><a href="#products" onclick="closeAboutPage(); closeAllProductsPage()" class="hover:text-accent transition">Our Products</a></div>
-          <div><a href="#all-products" onclick="openAllProductsPage(event)" class="hover:text-accent transition">Explore All Products (57)</a></div>
+          <div><a href="#all-products" onclick="openAllProductsPage(event)" class="hover:text-accent transition">Explore All Products</a></div>
           <div><a href="./EMI_Professional_Brochure_with_Website_Page.pdf" target="_blank" rel="noopener noreferrer" data-brochure-link="true" onclick="openEmiBrochure(event)" class="text-accent font-semibold hover:underline transition">Open Product Brochure (PDF)</a></div>
           <div><a href="#capabilities" onclick="closeAboutPage(); closeAllProductsPage()" class="hover:text-accent transition">Manufacturing Capabilities</a></div>
           <div><a href="#certifications" onclick="closeAboutPage(); closeAllProductsPage()" class="hover:text-accent transition">Quality &amp; Certifications</a></div>
-        </div>
-
-        <div class="space-y-2 text-xs">
-          <div class="font-bold text-white text-sm mb-2">Product Categories</div>
-          <div><a href="#products" onclick="closeAboutPage(); closeAllProductsPage(); filterProducts('insulated')" class="hover:text-accent transition">Insulated Roof, Wall &amp; Cold Room Panels</a></div>
-          <div><a href="#products" onclick="closeAboutPage(); closeAllProductsPage(); filterProducts('roofing')" class="hover:text-accent transition">Single-Skin &amp; Tile Profile Sheets</a></div>
-          <div><a href="#products" onclick="closeAboutPage(); closeAllProductsPage(); filterProducts('structural')" class="hover:text-accent transition">Floor Decking &amp; Z &amp; C Purlins</a></div>
-          <div><a href="#products" onclick="closeAboutPage(); closeAllProductsPage(); filterProducts('accessories')" class="hover:text-accent transition">Flashings, Gutters &amp; Accessories</a></div>
         </div>
 
         <div class="space-y-2 text-xs">
@@ -2656,17 +2679,102 @@
     window.filterProducts = function (category) {
       const targetCat = category || 'all';
       const cards = Array.from(document.querySelectorAll('.product-showcase-card'));
-      let visibleCount = 0;
-      cards.forEach(card => {
-        const cardCat = card.getAttribute('data-category');
-        const shouldShow = targetCat === 'all' || !cardCat || cardCat === targetCat;
-        card.classList.toggle('hidden', !shouldShow);
-        if (shouldShow) visibleCount++;
-      });
-      // Ensure cards are never all hidden if a category has no matching card on the homepage
-      if (visibleCount === 0) {
+      const dynamicGrid = document.getElementById('dynamicCategoryCardsGrid');
+
+      const categoryCatalogMap = {
+        insulated: [
+          'Composite Panel',
+          'Tile Roof Panel',
+          'Tongue and Groove Wall Panel',
+          'Concealed Fastener Wall Panel',
+          'Slip Joint Panel',
+          'Cam Lock Panel',
+          'Floor Panel'
+        ],
+        roofing: [
+          'Single Skin Sheet – Aluminium',
+          'Single Skin Sheet – GI',
+          'Tile Profile Sheet – Aluminium',
+          'Tile Profile Sheet – GI'
+        ],
+        'hot-rolled': [
+          'Hot Rolled Sheets',
+          'Cold Rolled Sheets',
+          'GI Sheets'
+        ],
+        purlins: [
+          'Z Purlin',
+          'C Purlin'
+        ],
+        structural: [
+          'Floor Decking Sheet',
+          'Hot Rolled Sheets',
+          'Cold Rolled Sheets',
+          'GI Sheets',
+          'Z Purlin',
+          'C Purlin'
+        ],
+        accessories: [
+          'Butyl Sealant Tape',
+          'Filler Block',
+          'Purlin Tape',
+          'Soudal Silicone',
+          'Bolt Assembly',
+          'Shear Stud',
+          'Threaded Rod',
+          'Anchor Bolt',
+          'Blind Rivets',
+          'Roof Ventilation Fan',
+          'GRP Down Spout',
+          'Surface Protection Film & Printed Tapes',
+          'Saddle Washer',
+          'Roofing Screw',
+          'GRP Soaker Panel',
+          'Skylight Panel'
+        ]
+      };
+
+      if (targetCat === 'all' || !categoryCatalogMap[targetCat]) {
+        if (dynamicGrid) {
+          dynamicGrid.innerHTML = '';
+          dynamicGrid.classList.add('hidden');
+        }
         cards.forEach(card => card.classList.remove('hidden'));
+      } else {
+        cards.forEach(card => card.classList.add('hidden'));
+        if (dynamicGrid && typeof EMI_LOCKED_PRODUCT_CATALOGUE !== 'undefined') {
+          const keys = categoryCatalogMap[targetCat];
+          dynamicGrid.innerHTML = keys.map(key => {
+            const entry = EMI_LOCKED_PRODUCT_CATALOGUE[key];
+            if (!entry) return '';
+            const imgUrl = normalizeGalleryUrl((entry.images && entry.images[0]) || '');
+            const safeTitle = String(entry.title).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeCat = String(entry.category).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeDesc = String(entry.desc).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const jsKey = key.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            return `
+              <div data-category="${targetCat}" class="dynamic-product-card rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between">
+                <div>
+                  <div class="aspect-[16/10] w-full bg-lightbg overflow-hidden">
+                    <img src="${imgUrl}" alt="${safeTitle}" decoding="async" onerror="window.handleAnyGalleryImageRetry(this)" class="w-full h-full object-cover" />
+                  </div>
+                  <div class="p-5">
+                    <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">${safeCat}</div>
+                    <h3 class="text-lg font-extrabold text-navy mb-2">${safeTitle}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 line-clamp-3">${safeDesc}</p>
+                  </div>
+                </div>
+                <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+                  <button type="button" onclick="openLockedCatalogProductModal('${jsKey}')" class="text-xs font-extrabold text-corpblue hover:text-accent transition">View Details →</button>
+                  <button type="button" onclick="enquireDirectoryProduct('${jsKey}')" class="px-3 py-1.5 rounded bg-accent hover:bg-accenthover text-white text-xs font-bold transition">Quote</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+          dynamicGrid.classList.remove('hidden');
+        }
       }
+
       document.querySelectorAll('.prod-filter-btn').forEach(btn => {
         const isSelected = btn.getAttribute('data-filter') === targetCat;
         if (isSelected) {
@@ -2987,10 +3095,9 @@
           if (meterEl) meterEl.className = 'cap-meter h-full w-full bg-[#D97724]';
 
           if (cardCode === '01') {
-            if (titleEl) titleEl.className = 'cap-title text-base font-extrabold text-white';
-            if (descEl) descEl.className = 'cap-desc text-sm text-slate-100 leading-relaxed mt-1';
+            if (titleEl) titleEl.className = 'cap-title text-base font-extrabold text-[#102B46]';
+            if (descEl) descEl.className = 'cap-desc text-sm text-slate-700 leading-relaxed mt-1';
             if (badgeEl) badgeEl.className = 'cap-badge w-8 h-8 rounded-full bg-[#D97724] text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-md';
-            if (trackEl) trackEl.className = 'mt-3 h-1 w-full bg-white/15 rounded-full overflow-hidden';
           } else if (cardCode === '02') {
             if (titleEl) titleEl.className = 'cap-title text-base font-extrabold text-[#102B46]';
             if (descEl) descEl.className = 'cap-desc text-sm text-slate-700 leading-relaxed mt-1';
@@ -3195,7 +3302,10 @@
       'Concealed Fastener Wall Panel': Object.freeze({
         title: 'Concealed Fastener Wall Panels',
         category: 'Insulated Panels',
-        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/concealed%20fastener%20wall%20panel.jpeg']),
+        images: Object.freeze([
+          'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/concealed%20fastener%20wall%20panel.jpeg',
+          'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Concealed%20Fastener%20Wall%20Panel%20System.png'
+        ]),
         desc: 'Eastern Metal Industries manufactures insulated concealed fastener wall panels designed to provide a clean, modern exterior appearance with a hidden fixing system. Featuring a precision-engineered interlocking design, these panels offer a neat finish, thermal insulation and reliable performance for industrial, commercial and architectural building applications.',
         bullets: Object.freeze([
           'Product Type: Insulated Concealed Fastener Wall Panels',
@@ -3213,8 +3323,7 @@
         title: 'Slip Joint Wall Panels',
         category: 'Insulated Panels',
         images: Object.freeze([
-          'https://easternmetalindustries.com/wp-content/uploads/2026/07/SLIP-JOINT-PANEL.png',
-          'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Concealed%20Fastener%20Wall%20Panel%20System.png'
+          'https://easternmetalindustries.com/wp-content/uploads/2026/07/SLIP-JOINT-PANEL.png'
         ]),
         desc: 'Eastern Metal Industries manufactures insulated slip joint wall panels designed to provide a neat, modern and seamless wall cladding appearance. Featuring a specially designed joint connection system, these panels offer a clean finish, thermal insulation and reliable performance for industrial, commercial and architectural building applications.',
         bullets: Object.freeze([
@@ -3980,6 +4089,28 @@
       });
     })();
 
+    // Ensure every static and dynamically injected image has reliable retry handling
+    function attachImageReliabilityGuard(rootEl) {
+      const scope = rootEl || document;
+      scope.querySelectorAll('img').forEach(img => {
+        if (img.dataset.emiImgGuarded === 'true') return;
+        img.dataset.emiImgGuarded = 'true';
+        const onFail = function () {
+          if (window.handleAnyGalleryImageRetry && window.handleAnyGalleryImageRetry(img)) return;
+          if (typeof handleGalleryImageError === 'function') handleGalleryImageError(img);
+        };
+        img.addEventListener('error', onFail);
+        if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) {
+          onFail();
+        }
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => attachImageReliabilityGuard(document));
+    } else {
+      attachImageReliabilityGuard(document);
+    }
+
     window.openProductDetailModal = function (title, category, imageOrList, desc, bullets) {
       const modal = document.getElementById('productDetailModal');
       if (!modal) return;
@@ -4042,14 +4173,8 @@
           slot.img.alt = (title || 'Product') + (images.length > 1 ? ' View ' + (i + 1) : '');
           slot.img.classList.add('cursor-zoom-in');
           slot.img.onclick = function () {
-            const targetUrl = normalizeGalleryUrl(this.currentSrc || this.src || slot.url);
-            const galleryIdx = verifiedGallerySlides.findIndex(s => s.url === targetUrl || s.url === normalizeGalleryUrl(slot.url));
-            window.closeProductDetailModal();
-            if (galleryIdx >= 0) {
-              window.openGalleryLightbox(galleryIdx);
-            } else {
-              window.openCertificateModal(this.currentSrc || this.src || slot.url, (title || 'Product') + ' – View ' + (i + 1));
-            }
+            const scopedImages = images.map(u => normalizeGalleryUrl(u) || u);
+            window.openProductImageViewer(scopedImages, i, title || 'Product');
           };
         } else {
           slot.box.classList.add('hidden');
@@ -4071,6 +4196,76 @@
 
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+    };
+
+    // Product-Scoped Image Viewer State & Controls (isolated strictly to the clicked product's images)
+    let currentProductViewerImages = [];
+    let currentProductViewerIdx = 0;
+    let currentProductViewerTitle = '';
+
+    function updateProductViewerSlide() {
+      const total = currentProductViewerImages.length;
+      if (!total) return;
+      currentProductViewerIdx = (currentProductViewerIdx + total) % total;
+
+      const imgEl = document.getElementById('productViewerMainImg');
+      const cntEl = document.getElementById('productViewerCounter');
+      const capEl = document.getElementById('productViewerCaption');
+      const prevBtn = document.getElementById('productViewerPrevBtn');
+      const nextBtn = document.getElementById('productViewerNextBtn');
+
+      if (imgEl) {
+        delete imgEl.dataset.ss2Tried;
+        delete imgEl.dataset.doorHoodTried;
+        delete imgEl.dataset.img29Tried;
+        delete imgEl.dataset.all75Tried;
+        imgEl.onerror = function () {
+          if (window.handleAnyGalleryImageRetry && window.handleAnyGalleryImageRetry(this)) return;
+          handleGalleryImageError(this);
+        };
+        imgEl.src = currentProductViewerImages[currentProductViewerIdx];
+        imgEl.alt = currentProductViewerTitle + (total > 1 ? ' (' + (currentProductViewerIdx + 1) + ' of ' + total + ')' : '');
+      }
+      if (cntEl) cntEl.textContent = (currentProductViewerIdx + 1) + ' / ' + total;
+      if (capEl) capEl.textContent = currentProductViewerTitle;
+
+      const showArrows = total > 1;
+      if (prevBtn) prevBtn.classList.toggle('hidden', !showArrows);
+      if (nextBtn) nextBtn.classList.toggle('hidden', !showArrows);
+    }
+
+    window.openProductImageViewer = function (imagesList, startIndex, productTitle) {
+      const modal = document.getElementById('productImageViewerModal');
+      if (!modal || !Array.isArray(imagesList) || !imagesList.length) return;
+      currentProductViewerImages = imagesList.slice();
+      currentProductViewerIdx = Number(startIndex) || 0;
+      currentProductViewerTitle = productTitle || 'Product';
+      updateProductViewerSlide();
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeProductImageViewer = function () {
+      const modal = document.getElementById('productImageViewerModal');
+      if (modal) modal.classList.add('hidden');
+      const detailModal = document.getElementById('productDetailModal');
+      if (detailModal && !detailModal.classList.contains('hidden')) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    };
+
+    window.nextProductViewerSlide = function () {
+      if (currentProductViewerImages.length <= 1) return;
+      currentProductViewerIdx += 1;
+      updateProductViewerSlide();
+    };
+
+    window.prevProductViewerSlide = function () {
+      if (currentProductViewerImages.length <= 1) return;
+      currentProductViewerIdx -= 1;
+      updateProductViewerSlide();
     };
 
     window.openLockedCatalogProductModal = function (productName) {
@@ -4246,10 +4441,10 @@
           const jsName = name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
           return `
             <li class="flex items-center justify-between gap-2 py-2.5 px-3 rounded-lg hover:bg-lightbg border-b border-slate-100 last:border-b-0 transition">
-              <button type="button" onclick="openLockedCatalogProductModal('${jsName}')" class="text-left text-sm font-semibold text-navy hover:text-corpblue transition flex items-center gap-2 min-w-0 flex-1">
+              <div class="text-left text-sm font-semibold text-navy flex items-center gap-2 min-w-0 flex-1 select-text">
                 <span class="text-xs font-extrabold text-accent tabular-nums shrink-0">${String(idx).padStart(2, '0')}.</span>
                 <span class="truncate">${safeName}</span>
-              </button>
+              </div>
               <div class="flex items-center gap-1.5 shrink-0">
                 <button type="button" onclick="openLockedCatalogProductModal('${jsName}')" class="min-h-[36px] px-2.5 py-1 rounded bg-lightbg hover:bg-corpblue text-corpblue hover:text-white text-xs font-bold transition">
                   Details
@@ -4870,6 +5065,24 @@
     }
 
     // 9. LIGHTBOX TOUCH SWIPE, KEYBOARD ESC/ARROWS & RESPONSIVE RESIZE GUARDRAILS
+    const productViewerStage = document.getElementById('productViewerStage');
+    if (productViewerStage) {
+      let pvTouchStartX = 0;
+      let pvTouchStartY = 0;
+      productViewerStage.addEventListener('touchstart', (e) => {
+        pvTouchStartX = e.changedTouches[0].screenX;
+        pvTouchStartY = e.changedTouches[0].screenY;
+      }, { passive: true });
+      productViewerStage.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - pvTouchStartX;
+        const dy = e.changedTouches[0].screenY - pvTouchStartY;
+        if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+          if (dx < 0) window.nextProductViewerSlide();
+          else window.prevProductViewerSlide();
+        }
+      }, { passive: true });
+    }
+
     const lightboxStage = document.getElementById('lightboxStage');
     if (lightboxStage) {
       let lbTouchStartX = 0;
@@ -4889,6 +5102,13 @@
     }
 
     document.addEventListener('keydown', (e) => {
+      const pvModal = document.getElementById('productImageViewerModal');
+      if (pvModal && !pvModal.classList.contains('hidden')) {
+        if (e.key === 'Escape') window.closeProductImageViewer();
+        else if (e.key === 'ArrowRight') window.nextProductViewerSlide();
+        else if (e.key === 'ArrowLeft') window.prevProductViewerSlide();
+        return;
+      }
       const lbModal = document.getElementById('galleryLightboxModal');
       if (lbModal && !lbModal.classList.contains('hidden')) {
         if (e.key === 'Escape') window.closeGalleryLightbox();
@@ -4909,7 +5129,7 @@
       if (window.innerWidth >= 1024 && typeof closeMobileDrawer === 'function') {
         closeMobileDrawer();
       }
-      const anyModalOpen = ['productDetailModal', 'enquirySentPopupModal', 'enquiryErrorPopupModal', 'galleryLightboxModal', 'certificateZoomModal']
+      const anyModalOpen = ['productDetailModal', 'productImageViewerModal', 'enquirySentPopupModal', 'enquiryErrorPopupModal', 'galleryLightboxModal', 'certificateZoomModal']
         .some(id => {
           const el = document.getElementById(id);
           return el && !el.classList.contains('hidden');
@@ -4924,7 +5144,7 @@
         if (window.innerWidth >= 1024 && typeof closeMobileDrawer === 'function') {
           closeMobileDrawer();
         }
-        const anyModalOpen = ['productDetailModal', 'enquirySentPopupModal', 'enquiryErrorPopupModal', 'galleryLightboxModal', 'certificateZoomModal']
+        const anyModalOpen = ['productDetailModal', 'productImageViewerModal', 'enquirySentPopupModal', 'enquiryErrorPopupModal', 'galleryLightboxModal', 'certificateZoomModal']
           .some(id => {
             const el = document.getElementById(id);
             return el && !el.classList.contains('hidden');
@@ -5000,9 +5220,11 @@
         }
         const label = (link.textContent || '').toLowerCase();
         let cat = 'all';
-        if (label.includes('insulated')) cat = 'insulated';
-        else if (label.includes('single-skin') || label.includes('cladding')) cat = 'roofing';
-        else if (label.includes('floor decking') || label.includes('purlin') || label.includes('steel sheets')) cat = 'structural';
+        if (label.includes('insulated') || label.includes('composite panel')) cat = 'insulated';
+        else if (label.includes('roofing') || label.includes('single-skin') || label.includes('cladding')) cat = 'roofing';
+        else if (label.includes('hot rolled')) cat = 'hot-rolled';
+        else if (label.includes('purlin')) cat = 'purlins';
+        else if (label.includes('floor decking') || label.includes('steel sheets')) cat = 'structural';
         else if (label.includes('flashing') || label.includes('accessories')) cat = 'accessories';
         window.navigateToHomeSection(e, 'products', cat);
         return;
