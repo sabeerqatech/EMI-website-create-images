@@ -264,17 +264,24 @@
       if (!imgEl || imgEl.dataset.fallbackApplied === 'true') return;
       if (window.handleDoorHoodTrimImgError && window.handleDoorHoodTrimImgError(imgEl)) return;
       if (window.handleGallery29ImgError && window.handleGallery29ImgError(imgEl)) return;
+      const src = imgEl.currentSrc || imgEl.src || '';
+      if (src.includes('github.com/') && src.includes('/blob/')) {
+        imgEl.src = src
+          .replace('https://github.com/', 'https://raw.githubusercontent.com/')
+          .replace('/blob/', '/')
+          .replace(/\?raw=true$/i, '');
+        return;
+      }
       imgEl.dataset.fallbackApplied = 'true';
       imgEl.onerror = null;
-      // Preserve the original image URL without swapping to an unrelated facility photo
       imgEl.classList.add('opacity-90');
     }
     window.handleGalleryImageError = handleGalleryImageError;
 
     // Permanent multi-candidate Door Hood Trim image resolver (handles GitHub filename variations cleanly)
     window.DOOR_HOOD_TRIM_IMG_CANDIDATES = Object.freeze([
-      'https://github.com/sabeerqatech/EMI-website-create-images/blob/main/door-hood-trim.jpg.jpg?raw=true',
       'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/door-hood-trim.jpg.jpg',
+      'https://github.com/sabeerqatech/EMI-website-create-images/blob/main/door-hood-trim.jpg.jpg?raw=true',
       'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/door-hood-trim.png',
       'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Door%20Hood%20Trim.png',
       'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Door%20Hood%20Trims_%20Product%20and%20Installation.png',
@@ -282,53 +289,8 @@
       'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/door%20hood%20trim.png',
       'https://easternmetalindustries.com/wp-content/uploads/2025/11/20-1.png'
     ]);
-    window.handleDoorHoodTrimImgError = function (imgEl) {
-      if (!imgEl || !imgEl.src || imgEl.dataset.doorHoodTried === 'all') return false;
-      const isDoorHood =
-        imgEl.src.includes('door-hood-trim') ||
-        imgEl.src.includes('Door%20Hood') ||
-        imgEl.src.includes('door%20hood');
-      if (!isDoorHood) return false;
-      const tried = imgEl.dataset.doorHoodTried || '';
-      const next = window.DOOR_HOOD_TRIM_IMG_CANDIDATES.find(
-        u => u !== imgEl.src && !tried.includes(u)
-      );
-      if (next) {
-        imgEl.dataset.doorHoodTried = tried + '|' + imgEl.src;
-        imgEl.src = next;
-        return true;
-      }
-      imgEl.dataset.doorHoodTried = 'all';
-      return false;
-    };
-
-    // Permanent multi-candidate resolver for 29-1.png (handles upload folder/path variations cleanly)
-    window.GALLERY_29_IMG_CANDIDATES = Object.freeze([
-      'https://easternmetalindustries.com/wp-content/uploads/2025/11/29-1.png',
-      'https://easternmetalindustries.com/wp-content/uploads/2025/11/29-1.jpg',
-      'https://easternmetalindustries.com/wp-content/uploads/2025/11/29-1.jpeg',
-      'https://easternmetalindustries.com/wp-content/uploads/2025/11/29.png',
-      'https://easternmetalindustries.com/wp-content/uploads/2026/02/320.png',
-      'https://easternmetalindustries.com/wp-content/uploads/2025/11/10-1.png'
-    ]);
-    window.handleGallery29ImgError = function (imgEl) {
-      if (!imgEl || !imgEl.src || imgEl.dataset.img29Tried === 'all') return false;
-      const is29 = /\/29(-1)?\.(png|jpe?g|webp)$/i.test(imgEl.src) || imgEl.dataset.img29Tried;
-      if (!is29) return false;
-      const tried = imgEl.dataset.img29Tried || '';
-      const next = window.GALLERY_29_IMG_CANDIDATES.find(
-        u => u !== imgEl.src && !tried.includes(u)
-      );
-      if (next) {
-        imgEl.dataset.img29Tried = tried + '|' + imgEl.src;
-        imgEl.src = next;
-        return true;
-      }
-      imgEl.dataset.img29Tried = 'all';
-      return false;
-    };
-
-    // Permanent fallback generator for any of the 75 gallery images across WP uploads and GitHub paths
+// ... existing code ... -->
+    // Permanent fallback generator for any gallery or product image across WP uploads and GitHub paths (same-subject only, never unrelated facility swaps)
     window.handleAnyGalleryImageRetry = function (imgEl) {
       if (!imgEl) return false;
       if (window.handleDoorHoodTrimImgError && window.handleDoorHoodTrimImgError(imgEl)) return true;
@@ -355,16 +317,23 @@
       if (/-scaled\.(jpe?g|png|webp)$/i.test(currentSrc)) {
         candidates.push(currentSrc.replace(/-scaled\.(jpe?g|png|webp)$/i, '.$1'));
       }
+      if (/-768x481\.(jpe?g|png|webp)$/i.test(currentSrc)) {
+        candidates.push(currentSrc.replace(/-768x481\.(jpe?g|png|webp)$/i, '.$1'));
+      }
+      if (/\/5ad6b19ccc66577445a800924d5bc9e9\.%20webp$/i.test(currentSrc)) {
+        candidates.push(currentSrc.replace(/\.%20webp$/i, '.webp'));
+        candidates.push('https://uptonsteel.com/img/containers/assets/hot-rolled.jpg');
+      }
+      if (/SLIP-JOINT-PANEL\.png$/i.test(currentSrc)) {
+        candidates.push('https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Concealed%20Fastener%20Wall%20Panel%20System.png');
+        candidates.push('https://easternmetalindustries.com/wp-content/uploads/2025/11/14-1.png');
+      }
       if (/\.(png)$/i.test(currentSrc)) {
         candidates.push(currentSrc.replace(/\.png$/i, '.jpg'));
         candidates.push(currentSrc.replace(/\.png$/i, '.jpeg'));
       } else if (/\.(jpe?g)$/i.test(currentSrc)) {
         candidates.push(currentSrc.replace(/\.(jpe?g)$/i, '.png'));
       }
-      candidates.push(
-        'https://easternmetalindustries.com/wp-content/uploads/2025/11/57E99DC0-10E7-4555-BD99-9D74432570AF-1-scaled.jpeg',
-        'https://easternmetalindustries.com/wp-content/uploads/2025/11/6668C5C8-475E-4975-BC96-EB5C3D36FC81-scaled.jpeg'
-      );
 
       const nextUrl = candidates.find(u => u && !tried.has(u));
       if (nextUrl) {
@@ -1732,7 +1701,7 @@
           <div data-category="roofing" class="product-showcase-card rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between">
             <div>
               <div class="aspect-[16/10] w-full bg-lightbg overflow-hidden">
-                <img src="https://easternmetalindustries.com/wp-content/uploads/2026/01/275.png" alt="Single Skin Sheet – Aluminium" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                <img src="https://easternmetalindustries.com/wp-content/uploads/2026/01/275.png" alt="Single Skin Sheet – Aluminium" decoding="async" onerror="window.handleAnyGalleryImageRetry(this)" class="w-full h-full object-cover" />
               </div>
               <div class="p-5">
                 <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">Roofing &amp; Cladding</div>
@@ -1750,7 +1719,7 @@
           <div data-category="roofing" class="product-showcase-card rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between">
             <div>
               <div class="aspect-[16/10] w-full bg-lightbg overflow-hidden">
-                <img src="https://easternmetalindustries.com/wp-content/uploads/2025/11/130-scaled.jpeg" alt="Single Skin Sheet – GI" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                <img src="https://easternmetalindustries.com/wp-content/uploads/2025/11/130-scaled.jpeg" alt="Single Skin Sheet – GI" decoding="async" onerror="window.handleAnyGalleryImageRetry(this)" class="w-full h-full object-cover" />
               </div>
               <div class="p-5">
                 <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">Roofing &amp; Cladding</div>
@@ -1768,7 +1737,7 @@
           <div data-category="structural" class="product-showcase-card rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between">
             <div>
               <div class="aspect-[16/10] w-full bg-lightbg overflow-hidden">
-                <img src="https://easternmetalindustries.com/wp-content/uploads/2025/11/z-purlins.jpeg" alt="Z Purlin" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                <img src="https://easternmetalindustries.com/wp-content/uploads/2025/11/z-purlins.jpeg" alt="Z Purlin" decoding="async" onerror="window.handleAnyGalleryImageRetry(this)" class="w-full h-full object-cover" />
               </div>
               <div class="p-5">
                 <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">Z &amp; C Purlins</div>
@@ -1786,7 +1755,7 @@
           <div data-category="structural" class="product-showcase-card rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm hover:shadow-md flex flex-col justify-between">
             <div>
               <div class="aspect-[16/10] w-full bg-lightbg overflow-hidden">
-                <img src="https://easternmetalindustries.com/wp-content/uploads/2025/11/6668C5C8-475E-4975-BC96-EB5C3D36FC81-scaled.jpeg" alt="Floor Decking Sheet" loading="lazy" decoding="async" class="w-full h-full object-cover" />
+                <img src="https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/FLOOR%20DECKING%20SHEET.jpeg" alt="Floor Decking Sheet" decoding="async" onerror="window.handleAnyGalleryImageRetry(this)" class="w-full h-full object-cover" />
               </div>
               <div class="p-5">
                 <div class="text-xs font-bold uppercase tracking-wider text-accent mb-1">Floor Decking Profile</div>
@@ -2319,13 +2288,11 @@
                     <option value="Roof Insulated Panels">Roof Insulated Panels</option>
                     <option value="Wall Insulated Panels">Wall Insulated Panels</option>
                     <option value="Cold Room Panels">Cold Room Panels</option>
+                    <option value="Composite Panel">Composite Panel</option>
                     <option value="PU Duct Foam Board">PU Duct Foam Board</option>
                     <option value="PU Foam Board">PU Foam Board</option>
                     <option value="Single Skin Skylight">Single Skin Skylight</option>
                     <option value="Double Skin Skylight">Double Skin Skylight</option>
-                    <option value="Skylight Panel">Skylight Panel</option>
-                    <option value="GRP Soaker Panel">GRP Soaker Panel</option>
-                    <option value="Curved Roofing Solutions">Curved Roofing Solutions</option>
                     <option value="Cap Trim">Cap Trim</option>
                     <option value="Corner Trim">Corner Trim</option>
                     <option value="Eave Gutter">Eave Gutter</option>
@@ -2352,6 +2319,8 @@
                     <option value="Surface Protection Film & Printed Tapes">Surface Protection Film &amp; Printed Tapes</option>
                     <option value="Saddle Washer">Saddle Washer</option>
                     <option value="Roofing Screw">Roofing Screw</option>
+                    <option value="GRP Soaker Panel">GRP Soaker Panel</option>
+                    <option value="Skylight Panel">Skylight Panel</option>
                     <option value="Single-Skin Sheets">Single-Skin Sheets</option>
                     <option value="Floor Decking Sheets">Floor Decking Sheets</option>
                     <option value="Z & C Purlins">Z &amp; C Purlins</option>
@@ -3099,14 +3068,15 @@
         images: Object.freeze(['https://easternmetalindustries.com/wp-content/uploads/2026/01/275.png']),
         desc: 'Eastern Metal Industries manufactures single skin sheets designed for roofing and wall cladding applications. Available in Aluminium, these sheets provide a durable and practical solution for industrial, commercial and architectural buildings. Available in different profiles and specifications to suit project requirements.',
         bullets: Object.freeze([
-          'Product Type: Single Skin Sheets.',
-          'Material: Aluminium.',
-          'Profile: 35/200, 45/250 and 45/150.',
-          'Sheet Thickness: As per customer requirements.',
-          'Sheet Width & Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Industrial buildings, warehouses, factories, commercial buildings, roofing and wall cladding systems.'
+          'Product Type: Aluminium Single Skin Sheets',
+          'Material: Aluminium',
+          'Available Profiles: 35/200, 45/250 and 45/150',
+          'Thickness: 0.20 mm to 7.00 mm',
+          'Sheet Length: As per customer requirements.',
+          'Colours: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
+          'Customisation: Profile, thickness, length, colour and finish can be customised to suit project needs.',
+          'Applications: Industrial buildings, warehouses, factories, commercial buildings, roofing and wall cladding.'
         ])
       }),
       'Single Skin Sheet – GI': Object.freeze({
@@ -3115,14 +3085,15 @@
         images: Object.freeze(['https://easternmetalindustries.com/wp-content/uploads/2025/11/130-scaled.jpeg']),
         desc: 'Eastern Metal Industries manufactures Galvanized Iron (GI) single skin sheets designed for roofing and wall cladding applications. Featuring a protective zinc coating, these sheets offer corrosion resistance, durability and reliable performance for industrial, commercial and architectural buildings.',
         bullets: Object.freeze([
-          'Product Type: GI Single Skin Sheets.',
-          'Material: Galvanized Iron (GI).',
-          'Profile: 35/200, 45/250 and 45/150.',
-          'Sheet Thickness: As per customer requirements.',
-          'Sheet Width & Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Industrial buildings, warehouses, factories, commercial buildings, roofing and wall cladding systems.'
+          'Product Type: GI (Galvanised Iron) Single Skin Sheets',
+          'Material: Galvanised Steel',
+          'Available Profiles: 35/200, 45/250 and 45/150',
+          'Thickness: 0.20 mm to 7.00 mm',
+          'Sheet Length: As per customer requirements.',
+          'Colours: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
+          'Customisation: Profile, thickness, length, colour and finish can be customised to suit project needs.',
+          'Applications: Industrial buildings, warehouses, factories, commercial buildings, roofing and wall cladding.'
         ])
       }),
       'Tile Profile Sheet – Aluminium': Object.freeze({
@@ -3131,14 +3102,15 @@
         images: Object.freeze(['https://easternmetalindustries.com/wp-content/uploads/2026/02/320.png']),
         desc: 'Eastern Metal Industries manufactures aluminium tile profile sheets designed to provide an attractive roof tile appearance with the durability and lightweight properties of aluminium. These sheets are suitable for residential, commercial and architectural roofing applications, offering a practical roofing solution with an elegant tiled finish.',
         bullets: Object.freeze([
-          'Product Type: Aluminium Tile Profile Sheets.',
-          'Material: Aluminium.',
-          'Profile: EMI TP 42/200.',
-          'Sheet Thickness: As per customer requirements.',
-          'Sheet Width & Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Residential buildings, villas, commercial buildings and architectural roofing projects.'
+          'Product Type: Aluminium Tile Profile Sheets',
+          'Material: Aluminium',
+          'Available Profile: 42/200',
+          'Thickness: 0.20 mm to 7.00 mm',
+          'Sheet Length: As per customer requirements.',
+          'Colours: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
+          'Customisation: Profile, thickness, length, colour and finish can be customised to suit project needs.',
+          'Applications: Residential buildings, commercial buildings, industrial buildings, warehouses, roofing and architectural applications.'
         ])
       }),
       'Tile Profile Sheet – GI': Object.freeze({
@@ -3147,35 +3119,38 @@
         images: Object.freeze(['https://easternmetalindustries.com/wp-content/uploads/2025/11/10-1.png']),
         desc: 'Eastern Metal Industries manufactures Galvanized Iron (GI) tile profile sheets designed to provide an attractive roof tile appearance with the strength and durability of galvanized steel. Featuring a protective zinc coating, these sheets offer corrosion resistance and are suitable for residential, commercial and architectural roofing applications.',
         bullets: Object.freeze([
-          'Product Type: GI Tile Profile Sheets.',
-          'Material: Galvanized Iron (GI).',
-          'Profile: EMI TP 42/200.',
-          'Sheet Thickness: As per customer requirements.',
-          'Sheet Width & Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Residential buildings, villas, commercial buildings and architectural roofing projects.'
+          'Product Type: GI Tile Profile Sheets',
+          'Material: Galvanised Steel',
+          'Available Profile: 42/200',
+          'Thickness: 0.20 mm to 7.00 mm',
+          'Sheet Length: As per customer requirements.',
+          'Colours: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
+          'Customisation: Profile, thickness, length, colour and finish can be customised to suit project needs.',
+          'Applications: Residential buildings, commercial buildings, industrial buildings, warehouses, roofing and architectural applications.'
         ])
       }),
-      'Composite Roof Panel': Object.freeze({
-        title: 'Composite Roof & Wall Panels',
+      'Composite Panel': Object.freeze({
+        title: 'Composite Panel Roof & Wall',
         category: 'Insulated Panel Systems',
         images: Object.freeze([
-          'https://easternmetalindustries.com/wp-content/uploads/2025/11/57.png',
-          'https://easternmetalindustries.com/wp-content/uploads/2025/11/sandwich-panel.png'
+          'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/roof%20sandwich%20panel.jpg',
+          'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/wall%20sandwich%20panel.jpg',
+          'https://www.samanportable.com/images/rockwool-panel/rockwool-panel-product-front-sq.webp'
         ]),
         desc: 'Eastern Metal Industries manufactures high-quality insulated composite roof and wall panels designed for industrial, commercial and warehouse applications. Featuring durable facings and an insulated core, these panels provide thermal insulation, weather protection and reliable performance for building envelope systems. Panel specifications can be customised to meet individual project requirements.',
         bullets: Object.freeze([
-          'Product Type: Insulated Composite Roof & Wall Panels.',
-          'Facing Material: Pre-Painted GI / Aluminium / Foil.',
-          'Insulation Core: PIR / PUR / PU.',
+          'Product Type: Insulated Composite Roof & Wall Panels',
+          'Facing Material: Pre-Painted GI / Aluminium / Foil',
+          'Insulation Core: PIR / PUR / ROCKWOOL',
           'Core Density: As per customer requirements.',
-          'Panel Thickness: As per customer requirements.',
-          'Roof Panel Profiles: 35/200, 45/250 and 45/150.',
+          'Panel Thickness: 40 mm, 50 mm, 75 mm, 100 mm, 125 mm and 150 mm.',
+          'Standard Panel Width: 1000 mm (1 metre).',
+          'Roof Panel Profiles: 35/200, 45/250 and 45/150',
           'Wall Panel Profile: As per customer requirements.',
           'Panel Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
+          'Colour Options: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
           'Applications: Industrial buildings, warehouses, factories and commercial buildings.'
         ])
       }),
@@ -3183,321 +3158,236 @@
         title: 'Tile Roof Panels',
         category: 'Insulated Panels',
         images: Object.freeze([
-          'https://easternmetalindustries.com/wp-content/uploads/2025/11/E8F8FD78-64D3-4E12-A371-11C2E434969F-scaled.jpeg',
+          'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Tile%20roof%20panel.jpg',
           'https://easternmetalindustries.com/wp-content/uploads/2026/01/254.png'
         ]),
         desc: 'Eastern Metal Industries manufactures insulated tile roof panels designed to combine the attractive appearance of traditional roof tiles with the benefits of insulated metal panel construction. Featuring a tile-style external profile and an insulated core, these panels provide thermal insulation, weather protection and an elegant roofing finish for residential, commercial and architectural buildings.',
         bullets: Object.freeze([
-          'Product Type: Insulated Tile Roof Panels.',
-          'Facing Material: Pre-Painted GI / Aluminium / Foil.',
-          'Insulation Core: PIR / PUR / PU.',
-          'Core Density: As per customer requirements.',
-          'Panel Thickness: As per customer requirements.',
-          'Profile: EMI TP 42/200.',
+          'Product Type: Insulated Tile Roof Panels',
+          'Facing Material: Pre-Painted GI / Aluminium / Foil',
+          'Insulation Core: PUR',
+          'Panel Thickness: 50 mm',
+          'Standard Panel Width: 1000 mm (1 metre)',
+          'Roof Panel Profile: 42/200',
           'Panel Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Residential buildings, villas, commercial buildings and architectural roofing projects.'
+          'Colour Options: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
+          'Applications: Residential buildings, commercial buildings, industrial buildings, warehouses and roofing systems.'
         ])
       }),
       'Tongue and Groove Wall Panel': Object.freeze({
         title: 'Tongue & Groove Wall Panels',
         category: 'Insulated Panels',
-        images: Object.freeze(['https://www.tseasonpanel.com/wp-content/uploads/2026/05/PIR-cold-storage-sandwich-panels-tongue-groove-joint-vapor-seal-EN-14509-1024x683.png']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Tongue%20and%20groove%20wall%20panel.jpeg']),
         desc: 'Eastern Metal Industries manufactures insulated tongue and groove wall panels designed for secure interlocking connections and efficient wall insulation. Featuring a precision-engineered joint system, these panels provide a neat finish, thermal insulation and reliable performance for industrial, commercial and specialised building applications.',
         bullets: Object.freeze([
-          'Product Type: Insulated Tongue & Groove Wall Panels.',
-          'Facing Material: Pre-Painted GI / Aluminium / Foil.',
-          'Insulation Core: PIR / PUR / PU.',
-          'Core Density: As per customer requirements.',
-          'Panel Thickness: As per customer requirements.',
-          'Joint System: Tongue & Groove Interlocking Connection.',
+          'Product Type: Insulated Tongue & Groove Wall Panels',
+          'Facing Material: Pre-Painted GI / Aluminium',
+          'Insulation Core: PIR / PUR / ROCKWOOL',
+          'Panel Profiles: Micro Rib / Macro Rib',
+          'Panel Thickness: 40 mm, 50 mm, 75 mm, 100 mm, 125 mm, 150 mm and 200 mm.',
           'Panel Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Industrial buildings, warehouses, cold rooms, clean rooms and commercial facilities.'
+          'Colour Options: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
+          'Applications: Industrial buildings, warehouses, factories, commercial buildings, cold rooms and partition walls.'
         ])
       }),
       'Concealed Fastener Wall Panel': Object.freeze({
         title: 'Concealed Fastener Wall Panels',
         category: 'Insulated Panels',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Concealed%20Fastener%20Wall%20Panel%20System.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/concealed%20fastener%20wall%20panel.jpeg']),
         desc: 'Eastern Metal Industries manufactures insulated concealed fastener wall panels designed to provide a clean, modern exterior appearance with a hidden fixing system. Featuring a precision-engineered interlocking design, these panels offer a neat finish, thermal insulation and reliable performance for industrial, commercial and architectural building applications.',
         bullets: Object.freeze([
-          'Product Type: Insulated Concealed Fastener Wall Panels.',
-          'Facing Material: Pre-Painted GI / Aluminium / Foil.',
-          'Insulation Core: PIR / PUR / PU.',
-          'Core Density: As per customer requirements.',
-          'Panel Thickness: As per customer requirements.',
-          'Fixing System: Concealed Fastener System.',
+          'Product Type: Insulated Concealed Fastener Wall Panels',
+          'Facing Material: Pre-Painted GI / Aluminium',
+          'Insulation Core: PIR / PUR / ROCKWOOL',
+          'Panel Thickness: 50 mm, 75 mm, 100 mm, 125 mm, 150 mm and 200 mm.',
+          'Available Panel Widths: 600 mm, 800 mm and 1000 mm.',
           'Panel Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Industrial buildings, warehouses, factories, commercial facilities and architectural wall cladding.'
+          'Colour Options: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
+          'Applications: Industrial buildings, warehouses, factories, commercial buildings and external wall cladding systems.'
         ])
       }),
       'Slip Joint Panel': Object.freeze({
         title: 'Slip Joint Wall Panels',
         category: 'Insulated Panels',
-        images: Object.freeze(['https://easternmetalindustries.com/wp-content/uploads/2026/07/SLIP-JOINT-PANEL.png']),
+        images: Object.freeze([
+          'https://easternmetalindustries.com/wp-content/uploads/2026/07/SLIP-JOINT-PANEL.png',
+          'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Concealed%20Fastener%20Wall%20Panel%20System.png'
+        ]),
         desc: 'Eastern Metal Industries manufactures insulated slip joint wall panels designed to provide a neat, modern and seamless wall cladding appearance. Featuring a specially designed joint connection system, these panels offer a clean finish, thermal insulation and reliable performance for industrial, commercial and architectural building applications.',
         bullets: Object.freeze([
-          'Product Type: Insulated Slip Joint Wall Panels.',
-          'Facing Material: Pre-Painted GI / Aluminium / Foil.',
-          'Insulation Core: PIR / PUR / PU.',
-          'Core Density: As per customer requirements.',
-          'Panel Thickness: As per customer requirements.',
-          'Joint System: Slip Joint Connection.',
+          'Product Type: Insulated Slip Joint Wall Panels',
+          'Facing Material: Pre-Painted GI / Aluminium',
+          'Insulation Core: PIR',
+          'Panel Thickness: 75 mm, 100 mm, 125 mm and 150 mm.',
           'Panel Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Industrial buildings, warehouses, factories, commercial facilities and architectural wall cladding.'
+          'Colour Options: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
+          'Applications: Industrial buildings, warehouses, factories, commercial buildings and external wall cladding systems.'
         ])
       }),
       'Cam Lock Panel': Object.freeze({
         title: 'Cam Lock Panels',
         category: 'Insulated Panels',
-        images: Object.freeze(['https://5.imimg.com/data5/SELLER/Default/2023/5/308395799/QK/HO/EX/183184792/camlock-wall-panel.jpg']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/cam%20lock%20wall%20panel.jpeg']),
         desc: 'Eastern Metal Industries manufactures insulated cam lock panels designed for secure connections and efficient thermal insulation. Featuring a cam lock fastening system, these panels provide a tight joint connection, a neat finish and reliable performance for temperature-controlled environments and specialised building applications.',
         bullets: Object.freeze([
-          'Product Type: Insulated Cam Lock Panels.',
-          'Facing Material: Pre-Painted GI / Aluminium / Foil.',
-          'Insulation Core: PIR / PUR / PU.',
-          'Core Density: As per customer requirements.',
-          'Panel Thickness: As per customer requirements.',
-          'Joint System: Cam Lock Fastening System.',
+          'Product Type: Insulated Cam Lock Wall Panels',
+          'Facing Material: Pre-Painted GI / Aluminium',
+          'Insulation Core: PIR / PUR',
+          'Panel Thickness: 75 mm, 100 mm, 125 mm and 150 mm.',
           'Panel Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Cold rooms, freezer rooms, temperature-controlled facilities and industrial buildings.'
+          'Colour Options: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
+          'Applications: Cold rooms, cold storage facilities, food processing units, industrial buildings and temperature-controlled facilities.'
         ])
       }),
       'Floor Panel': Object.freeze({
         title: 'Floor Panels',
         category: 'Insulated Panels',
-        images: Object.freeze(['https://platinumtimber.com.au/wp-content/uploads/2023/11/platinum-r-floor-plywood-insulated-structural-flooring-panels-SIPs-flooring-brisbane-4-1024x575.jpg']),
-        desc: 'Eastern Metal Industries manufactures insulated floor panels designed for floor insulation in cold rooms, freezer rooms and temperature-controlled facilities. Featuring durable metal facings and an insulated core, these panels provide thermal insulation, structural support and a practical flooring solution for specialised applications.',
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/floor%20panel%20-%2001.jpeg']),
+        desc: 'Eastern Metal Industries manufactures insulated floor panels designed to provide thermal insulation and structural load support for cold storage and temperature-controlled facilities.',
         bullets: Object.freeze([
-          'Product Type: Insulated Floor Panels.',
-          'Facing Material: Pre-Painted GI / Aluminium.',
-          'Insulation Core: PUR.',
-          'Core Density: As per customer requirements.',
-          'Panel Thickness: As per customer requirements.',
+          'Product Type: Insulated Floor Panels',
+          'Facing Material: Pre-Painted GI / Aluminium',
+          'Insulation Core: PUR',
+          'Panel Thickness: 50 mm, 75 mm and 100 mm.',
           'Panel Length: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Cold rooms, freezer rooms, refrigerated facilities and temperature-controlled environments.'
-        ])
-      }),
-      'Rock Wool': Object.freeze({
-        title: 'Rock Wool Sandwich Panels',
-        category: 'Insulated Panels',
-        images: Object.freeze(['https://www.samanportable.com/images/rockwool-panel/rockwool-panel-product-front-sq.webp']),
-        desc: 'Eastern Metal Industries manufactures insulated Rock Wool sandwich panels designed for thermal and acoustic insulation in industrial, commercial and specialised building applications. Featuring metal facings and a Rock Wool insulation core, these panels provide thermal insulation, sound absorption and fire-resistant insulation properties.',
-        bullets: Object.freeze([
-          'Product Type: Rock Wool Sandwich Panels.',
-          'Facing Material: Pre-Painted GI / Aluminium.',
-          'Insulation Core: Rock Wool.',
-          'Core Density: As per customer requirements.',
-          'Panel Thickness: As per customer requirements.',
-          'Roof Panel Profile: 35/200, 45/250 and 45/150.',
-          'Wall Panel Profile: As per customer requirements.',
-          'Panel Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Industrial buildings, factories, warehouses, commercial buildings and partition walls.'
+          'Colour Options: Available as per customer requirements.',
+          'Surface Finish: Available as per customer requirements.',
+          'Applications: Cold rooms, cold storage facilities, food processing units, industrial buildings and temperature-controlled facilities.'
         ])
       }),
       'Floor Decking Sheet': Object.freeze({
-        title: 'Floor Decking Sheets',
+        title: 'Floor Decking Sheet',
         category: 'Floor Decking Profile',
-        images: Object.freeze(['https://easternmetalindustries.com/wp-content/uploads/2025/11/6668C5C8-475E-4975-BC96-EB5C3D36FC81-scaled.jpeg']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/FLOOR%20DECKING%20SHEET.jpeg']),
         desc: 'Eastern Metal Industries manufactures steel floor decking sheets designed for use in composite floor slab systems. These profiled sheets provide a practical base for concrete flooring and help support efficient construction in industrial, commercial and multi-storey building projects.',
         bullets: Object.freeze([
-          'Product Type: Steel Floor Decking Sheets.',
-          'Material: Galvanized Steel (GI).',
-          'Profile: As per customer requirements.',
-          'Sheet Thickness: As per customer requirements.',
+          'Product Type: GI Floor Decking Sheets',
+          'Material: Galvanised Iron (GI) / Galvanised Steel',
+          'Available Profiles: 35/200, 45/150 and 45/250',
+          'Sheet Thickness: 0.20 mm to 2.00 mm',
           'Sheet Length: As per customer requirements.',
-          'Coating: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Composite floor slabs, multi-storey buildings, industrial facilities, commercial buildings and steel structure construction.'
+          'Surface Finish: Galvanised Finish.',
+          'Customisation: Profile, thickness and length can be customised to suit project requirements.',
+          'Applications: Multi-storey buildings, commercial buildings, industrial buildings, warehouses and composite floor systems.'
         ])
       }),
       'Hot Rolled Sheets': Object.freeze({
         title: 'Hot Rolled Sheets',
         category: 'Hot Rolled Steel Building',
-        images: Object.freeze(['https://uptonsteel.com/img/containers/assets/hot-rolled.jpg/5ad6b19ccc66577445a800924d5bc9e9.%20webp']),
-        desc: 'Eastern Metal Industries supplies hot rolled steel sheets manufactured through a hot rolling process. These sheets are suitable for general fabrication, structural applications and various industrial and construction requirements. Available in different thicknesses and dimensions to meet project specifications.',
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Hot%20rolled%20sheets.jpeg']),
+        desc: 'Eastern Metal Industries supplies Hot Rolled (HR) steel sheets designed for structural, fabrication and heavy-duty industrial applications. Manufactured through hot-rolling processes, these sheets offer strength, formability and durability for construction and engineering projects.',
         bullets: Object.freeze([
-          'Product Type: Hot Rolled Steel Sheets.',
-          'Material: Hot Rolled Steel.',
-          'Sheet Thickness: As per customer requirements.',
+          'Product Type: Hot Rolled Steel Sheets',
+          'Material: Hot Rolled Carbon Steel',
+          'Thickness: As per customer requirements.',
+          'Sheet Width: As per customer requirements.',
           'Sheet Length: As per customer requirements.',
-          'Sheet Dimensions: As per customer requirements.',
-          'Grade: As per customer requirements.',
-          'Applications: General fabrication, structural steel work, industrial equipment, construction and manufacturing.'
+          'Surface Finish: Mill Finish (as rolled).',
+          'Customisation: Available as per project requirements.',
+          'Applications: Structural fabrication, industrial equipment, construction, manufacturing, warehouses and general engineering applications.'
         ])
       }),
       'Cold Rolled Sheets': Object.freeze({
         title: 'Cold Rolled Sheets',
         category: 'Hot Rolled Steel Building',
-        images: Object.freeze(['https://stavianmetal.com/wp-content/uploads/2023/08/thep-tam-can-nguoi-1.jpg']),
-        desc: 'Eastern Metal Industries supplies cold rolled steel sheets manufactured through a cold rolling process to achieve a smooth surface finish and consistent thickness. These sheets are suitable for applications requiring good surface quality, dimensional accuracy and ease of fabrication across various industrial and commercial sectors.',
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/cold%20rolled%20sheets.jpeg']),
+        desc: 'Eastern Metal Industries supplies Cold Rolled (CR) steel sheets designed for precision fabrication, architectural profiles and industrial applications. Featuring a smooth surface finish and accurate dimensional tolerances, these sheets offer reliable formability and strength.',
         bullets: Object.freeze([
-          'Product Type: Cold Rolled Steel Sheets.',
-          'Material: Cold Rolled Steel.',
-          'Sheet Thickness: As per customer requirements.',
+          'Product Type: Cold Rolled Steel Sheets',
+          'Material: Cold Rolled Steel',
+          'Thickness: As per customer requirements.',
+          'Sheet Width: As per customer requirements.',
           'Sheet Length: As per customer requirements.',
-          'Sheet Dimensions: As per customer requirements.',
-          'Grade: As per customer requirements.',
-          'Surface Finish: Smooth Finish.',
-          'Applications: General fabrication, automotive components, electrical enclosures, furniture manufacturing and industrial applications.'
-        ])
-      }),
-      'Hot Rolled Steel Buildings': Object.freeze({
-        title: 'Hot Rolled Steel Buildings',
-        category: 'Hot Rolled Steel Building',
-        images: Object.freeze(['https://easternmetalindustries.com/wp-content/uploads/2025/11/57E99DC0-10E7-4555-BD99-9D74432570AF-1-scaled.jpeg']),
-        desc: 'Structural hot rolled steel building components and pre-engineered framing solutions supplied to project specifications in Al Ain, UAE.',
-        bullets: Object.freeze([
-          'Material: Structural Hot Rolled Carbon Steel.',
-          'Applications: Industrial buildings, warehouses, factories, and heavy steel structures.'
+          'Surface Finish: Smooth and uniform surface finish.',
+          'Customisation: Available as per project requirements.',
+          'Applications: Automotive components, electrical appliances, furniture, industrial equipment, construction and general fabrication.'
         ])
       }),
       'GI Sheets': Object.freeze({
         title: 'GI Sheets',
-        category: 'G.I Sheets',
-        images: Object.freeze(['https://reganindustrial.com/wp-content/themes/regan-assets-dd296c7587bd/assets/media/graphic-steel/galvanized-iron-sheets-flat-stack-v1.webp']),
-        desc: 'Eastern Metal Industries supplies Galvanized Iron (GI) sheets featuring a protective zinc coating to help resist corrosion and provide durability. These sheets are suitable for a wide range of roofing, cladding, fabrication and industrial applications.',
+        category: 'Hot Rolled Steel Building',
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GI%20SHEETS.jpeg']),
+        desc: 'Eastern Metal Industries supplies Galvanised Iron (GI) Sheets designed for roofing, wall cladding, industrial buildings, warehouses, factories, commercial buildings and general fabrication.',
         bullets: Object.freeze([
-          'Product Type: Galvanized Iron (GI) Sheets.',
-          'Material: Galvanized Steel.',
-          'Zinc Coating: As per customer requirements.',
-          'Sheet Thickness: As per customer requirements.',
+          'Product Type: Galvanised Iron (GI) Sheets',
+          'Material: Galvanised Steel',
+          'Thickness: As per customer requirements.',
+          'Sheet Width: As per customer requirements.',
           'Sheet Length: As per customer requirements.',
-          'Sheet Dimensions: As per customer requirements.',
-          'Grade: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Roofing, wall cladding, ducting, general fabrication, industrial buildings and construction projects.'
+          'Surface Finish: Zinc-coated galvanised finish.',
+          'Customisation: Thickness, width and length as per project requirements.',
+          'Applications: Roofing, wall cladding, industrial buildings, warehouses, factories, commercial buildings and general fabrication.'
         ])
       }),
       'PU Duct Foam Board': Object.freeze({
-        title: 'PU Duct Foam Boards',
+        title: 'PU Duct Foam Board',
         category: 'Panel Related Products',
-        images: Object.freeze(['https://sc04.alicdn.com/kf/A254a8b862766427b8ce1e7dbfc39e199B.jpg']),
-        desc: 'Eastern Metal Industries supplies Polyurethane (PU) duct foam boards designed for HVAC air duct fabrication and insulation applications. These lightweight boards provide thermal insulation and help support efficient air distribution systems in commercial, industrial and residential buildings.',
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/PU%20DUCT%20FOAM%20BOARD.jpeg']),
+        desc: 'Eastern Metal Industries supplies PU Duct Foam Board designed for HVAC duct insulation and thermal insulation applications.',
         bullets: Object.freeze([
-          'Product Type: PU Duct Foam Boards.',
-          'Material: Polyurethane (PU) Foam.',
-          'Board Thickness: As per customer requirements.',
-          'Board Dimensions: As per customer requirements.',
-          'Density: As per customer requirements.',
-          'Surface Facing: As per product specifications.',
-          'Applications: HVAC duct fabrication, air conditioning systems, ventilation ducts and thermal insulation.'
+          'Product Type: PU Duct Foam Board',
+          'Insulation Core: PUR',
+          'Board Thickness: 20 mm',
+          'Standard Board Width: 1200 mm (1.2 metres).',
+          'Board Length: As per customer requirements.',
+          'Applications: HVAC duct insulation, air conditioning systems, ventilation systems and thermal insulation applications.'
         ])
       }),
       'PU Foam Board': Object.freeze({
-        title: 'PU Foam Boards',
+        title: 'PU Foam Board',
         category: 'Panel Related Products',
-        images: Object.freeze(['https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRiILndZo70LYouKGZKIH1XIiwUQ7YutPh_qJ3cA1YKmZuBl7HqxbcM3QUU&s=10']),
-        desc: 'Eastern Metal Industries supplies Polyurethane (PU) foam boards designed for thermal insulation applications across industrial, commercial and building projects. These lightweight insulation boards offer good thermal insulation properties and can be used in various applications requiring effective temperature control.',
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/PU%20FOAM%20BOARD.jpeg']),
+        desc: 'Eastern Metal Industries supplies PU Foam Board designed for industrial, building, HVAC and cold room thermal insulation applications.',
         bullets: Object.freeze([
-          'Product Type: PU Foam Boards.',
-          'Material: Polyurethane (PU) Foam.',
-          'Board Thickness: As per customer requirements.',
-          'Board Dimensions: As per customer requirements.',
-          'Density: As per customer requirements.',
-          'Surface Facing: As per product specifications.',
-          'Applications: Building insulation, cold rooms, industrial insulation, HVAC systems and temperature-controlled facilities.'
+          'Product Type: PU Foam Board',
+          'Insulation Core: PUR',
+          'Board Thickness: 50 mm, 75 mm and 100 mm.',
+          'Available Board Widths: 1000 mm and 1200 mm.',
+          'Board Length: As per customer requirements.',
+          'Applications: Industrial insulation, building insulation, HVAC systems, cold rooms and thermal insulation applications.'
         ])
       }),
       'Single Skin Skylight': Object.freeze({
-        title: 'Single Skin Skylight Sheets',
+        title: 'Single Skin Skylight',
         category: 'Panel Related Products',
-        images: Object.freeze(['https://lloydscomposites.com/wp-content/uploads/2024/02/Skylight-1024x683.webp']),
-        desc: 'Eastern Metal Industries supplies single skin skylight sheets designed to allow natural daylight into industrial, commercial and warehouse buildings. These translucent sheets provide a practical roofing solution that helps reduce the need for artificial lighting during daylight hours.',
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/SINGLE%20SKIN%20SHEET%20GRP.jpeg']),
+        desc: 'Eastern Metal Industries supplies Single Skin Skylight sheets designed for natural daylight roofing systems in industrial and commercial buildings.',
         bullets: Object.freeze([
-          'Product Type: Single Skin Skylight Sheets.',
-          'Material: GRP / Polycarbonate, as available.',
-          'Profile: As per roofing sheet profile requirements.',
+          'Product Type: Single Skin Skylight Sheets',
+          'Material: GRP (Glass Reinforced Polyester)',
+          'Available Profiles: 35/200, 45/150 and 45/250',
           'Sheet Thickness: As per customer requirements.',
           'Sheet Length: As per customer requirements.',
-          'Colour: Clear / Translucent, as available.',
-          'Light Transmission: As per product specifications.',
-          'Applications: Industrial buildings, warehouses, factories, workshops and commercial roofing systems.'
+          'Colour Options: Available as per customer requirements.',
+          'Light Transmission: Available as per product specifications.',
+          'Applications: Industrial buildings, warehouses, factories, commercial buildings and natural daylight roofing systems.'
         ])
       }),
       'Double Skin Skylight': Object.freeze({
-        title: 'Double Skin Skylight Panels',
+        title: 'Double Skin Skylight',
         category: 'Panel Related Products',
-        images: Object.freeze(['https://fence.ae/wp-content/uploads/2021/02/Double-Skin-Skylight-Sheets-1024x1024.jpg']),
-        desc: 'Eastern Metal Industries supplies double skin skylight panels designed to introduce natural daylight into industrial, commercial and warehouse buildings. Featuring two translucent layers with an air gap between them, these panels provide natural lighting while offering an additional layer within the roofing system.',
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/DOUBLE%20SKIN%20SKYLIGHT%20SHEET%20PUR.jpeg']),
+        desc: 'Eastern Metal Industries supplies Double Skin Skylight panels designed for insulated roofing systems in industrial and commercial buildings.',
         bullets: Object.freeze([
-          'Product Type: Double Skin Skylight Panels.',
-          'Material: GRP / Polycarbonate, as available.',
-          'Construction: Double Skin with Air Gap.',
-          'Profile: As per roofing sheet profile requirements.',
-          'Panel Thickness: As per customer requirements.',
+          'Product Type: Double Skin Skylight Panels',
+          'Facing Material: GRP (Glass Reinforced Polyester)',
+          'Insulation Core: PUR',
+          'Available Profiles: 35/200, 45/150 and 45/250',
+          'Panel Thickness: 50 mm, 75 mm, 100 mm, 125 mm and 150 mm.',
           'Panel Length: As per customer requirements.',
-          'Colour: Clear / Translucent, as available.',
-          'Light Transmission: As per product specifications.',
-          'Applications: Industrial buildings, warehouses, factories, workshops and commercial roofing systems.'
-        ])
-      }),
-      'Skylight Panel': Object.freeze({
-        title: 'Skylight Panels',
-        category: 'Panel Related Products',
-        images: Object.freeze(['https://i0.wp.com/www.jd-metals.com/wp-content/uploads/2025/04/DJI_20241017162114_0030_D-scaled.jpg?fit=1024%2C768&ssl=1']),
-        desc: 'Eastern Metal Industries supplies skylight panels designed to allow natural daylight into industrial, commercial and warehouse buildings. These translucent panels provide an effective roofing solution for improving natural light inside buildings while reducing reliance on artificial lighting during daylight hours.',
-        bullets: Object.freeze([
-          'Product Type: Skylight Panels.',
-          'Material: GRP / Polycarbonate, as available.',
-          'Construction: Single Skin / Double Skin, as available.',
-          'Profile: As per roofing sheet profile requirements.',
-          'Panel Thickness: As per customer requirements.',
-          'Panel Length: As per customer requirements.',
-          'Colour: Clear / Translucent, as available.',
-          'Light Transmission: As per product specifications.',
-          'Applications: Industrial buildings, warehouses, factories, workshops and commercial roofing systems.'
-        ])
-      }),
-      'GRP Soaker Panel': Object.freeze({
-        title: 'GRP Soaker Panels',
-        category: 'Panel Related Products',
-        images: Object.freeze(['https://www.grpindustries.com/img/procat/02-png.webp']),
-        desc: 'Eastern Metal Industries supplies Glass Reinforced Plastic (GRP) soaker panels designed for use in roofing and wall cladding systems. These panels provide a practical solution for covering and protecting specific roof and wall junctions while helping maintain a neat and weather-resistant finish.',
-        bullets: Object.freeze([
-          'Product Type: GRP Soaker Panels.',
-          'Material: Glass Reinforced Plastic (GRP).',
-          'Profile: As per roofing sheet profile requirements.',
-          'Panel Thickness: As per customer requirements.',
-          'Panel Length: As per customer requirements.',
-          'Colour: As per customer requirements.',
-          'Surface Finish: As per product specifications.',
-          'Applications: Roof junctions, wall connections, roofing systems and metal building cladding applications.'
-        ])
-      }),
-      'Curved Roofing Solutions': Object.freeze({
-        title: 'Curved Roofing Solutions',
-        category: 'Panel Related Products',
-        images: Object.freeze(['https://tiimg.tistatic.com/fp/1/009/279/trussless-roof-099.jpg']),
-        desc: 'Eastern Metal Industries provides curved roofing solutions designed to create smooth, continuous roof profiles for industrial, commercial and architectural buildings. These roofing sheets are formed to suit curved roof designs, offering a practical and attractive solution for specialised roofing projects.',
-        bullets: Object.freeze([
-          'Product Type: Curved Roofing Sheets.',
-          'Material: Pre-Painted GI / Aluminium, as available.',
-          'Profile: As per project requirements.',
-          'Sheet Thickness: As per customer requirements.',
-          'Radius of Curvature: As per project requirements.',
-          'Sheet Length: As per customer requirements.',
-          'Colour Options: As per customer requirements.',
-          'Surface Finish: As per customer requirements.',
-          'Applications: Industrial buildings, warehouses, factories, commercial buildings and architectural roofing projects.'
+          'Light Transmission: Available as per product specifications.',
+          'Applications: Industrial buildings, warehouses, factories, commercial buildings and insulated roofing systems.'
         ])
       }),
       'Cap Trim': Object.freeze({
         title: 'Cap Trim',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Cap%20Trim%20Roofing%20Finishing%20Guide%20(1).png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Cap%20Trim%20Roofing%20Finishing%20Guide%20(1).png']),
         desc: 'Eastern Metal Industries manufactures metal cap trims designed to cover and protect exposed edges, joints and connections in roofing and wall cladding systems. They provide a neat finishing appearance while helping protect vulnerable areas from weather exposure.',
         bullets: Object.freeze([
           'Material Options: GI / Aluminium / Aluzinc.',
@@ -3511,7 +3401,7 @@
       'Corner Trim': Object.freeze({
         title: 'Corner Trim',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Corner%20Trim_%20Clean%20Finishing,%20Lasting%20Protection.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Corner%20Trim_%20Clean%20Finishing,%20Lasting%20Protection.png']),
         desc: 'Eastern Metal Industries manufactures metal corner trims designed to provide a neat and protective finish to internal and external corners of roofing and wall cladding systems. These accessories cover exposed edges and joints, improve the overall appearance and help protect corner areas from weather exposure.',
         bullets: Object.freeze([
           'Product Type: Metal Corner Trims.',
@@ -3527,7 +3417,7 @@
       'Eave Gutter': Object.freeze({
         title: 'Eave Gutter',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Eave%20Gutters_%20Collect,%20Channel,%20Protect.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Eave%20Gutters_%20Collect,%20Channel,%20Protect.png']),
         desc: 'Eastern Metal Industries manufactures metal eave gutters designed to collect and channel rainwater from roof edges into designated drainage systems. These gutters help manage roof runoff, reduce water accumulation and protect building exteriors from water damage. Available in customised profiles and dimensions to suit different roofing systems and project requirements.',
         bullets: Object.freeze([
           'Product Type: Metal Eave Gutters.',
@@ -3543,7 +3433,7 @@
       'Door Hood Trim': Object.freeze({
         title: 'Door Hood Trim',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/door-hood-trim.jpg.jpg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/door-hood-trim.jpg.jpg']),
         desc: 'Eastern Metal Industries manufactures metal door hood trims designed to provide a neat and protective finish above door openings. These accessories help direct rainwater away from entrances while enhancing the overall appearance of the building. Available in customised shapes, dimensions and finishes to suit different architectural and project requirements.',
         bullets: Object.freeze([
           'Product Type: Metal Door Hood Trims.',
@@ -3559,7 +3449,7 @@
       'Drip Trim': Object.freeze({
         title: 'Drip Trim',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Drip%20Trims_%20Clean%20Water%20Protection.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Drip%20Trims_%20Clean%20Water%20Protection.png']),
         desc: 'Eastern Metal Industries manufactures metal drip trims designed to direct rainwater away from roof edges, wall surfaces and building openings. These accessories help control water runoff, reduce water seepage around exposed edges and provide a neat finishing appearance to roofing and cladding systems.',
         bullets: Object.freeze([
           'Product Type: Metal Drip Trims.',
@@ -3575,7 +3465,7 @@
       'Down Spout': Object.freeze({
         title: 'Down Spout',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Downspouts.png.jpg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Downspouts.png.jpg']),
         desc: 'Eastern Metal Industries manufactures metal downspouts designed to collect and channel rainwater from roof gutters safely towards ground-level drainage systems. These components help manage rainwater discharge, reduce water accumulation around buildings and protect exterior walls and foundations from water runoff.',
         bullets: Object.freeze([
           'Product Type: Metal Downspouts.',
@@ -3591,7 +3481,7 @@
       'Gable Trim': Object.freeze({
         title: 'Gable Trim',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Gable%20Trims_%20Product%20and%20Installation.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Gable%20Trims_%20Product%20and%20Installation.png']),
         desc: 'Eastern Metal Industries manufactures metal gable trims designed to provide a neat and protective finish along the sloping edges of pitched roofing systems. These accessories help cover exposed roof edges, protect vulnerable joints from weather exposure and enhance the overall appearance of the building.',
         bullets: Object.freeze([
           'Product Type: Metal Gable Trims.',
@@ -3607,7 +3497,7 @@
       'Expansion Joint Trim': Object.freeze({
         title: 'Expansion Joint Trim',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Joint%20Trims_%20Product%20and%20Installation.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Joint%20Trims_%20Product%20and%20Installation.png']),
         desc: 'Eastern Metal Industries manufactures metal joint trims designed to cover and protect joints between roofing sheets and wall cladding panels. These accessories provide a neat finishing appearance, help protect exposed connections and create a clean transition between adjoining surfaces.',
         bullets: Object.freeze([
           'Product Type: Metal Joint Trims.',
@@ -3623,7 +3513,7 @@
       'Eave Trim': Object.freeze({
         title: 'Eave Trim',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Eave%20Trims_%20Product%20and%20Installation.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Eave%20Trims_%20Product%20and%20Installation.png']),
         desc: 'Eastern Metal Industries manufactures metal eave trims designed to provide a neat and protective finish along the lower edges of roofing systems. These accessories help direct rainwater away from roof edges, cover exposed areas and create a clean transition between the roof and building façade.',
         bullets: Object.freeze([
           'Product Type: Metal Eave Trims.',
@@ -3639,7 +3529,7 @@
       'Valley Gutter': Object.freeze({
         title: 'Valley Gutter',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Valley%20Gutter%20Rainwater%20Flow.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Valley%20Gutter%20Rainwater%20Flow.png']),
         desc: 'Eastern Metal Industries manufactures metal valley gutters designed to collect and channel rainwater from the internal valleys where two roof slopes meet. These gutters help manage roof drainage, prevent water accumulation and protect roofing structures from water leakage when properly designed and installed. Available in customised profiles and dimensions to suit different roofing systems and project requirements.',
         bullets: Object.freeze([
           'Product Type: Metal Valley Gutters.',
@@ -3655,7 +3545,7 @@
       'Framed Opening Trim': Object.freeze({
         title: 'Framed Opening Trim',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Framed%20Window%20Trim%20Detail%20(2).png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Framed%20Window%20Trim%20Detail%20(2).png']),
         desc: 'Eastern Metal Industries manufactures framed opening trims designed to provide a neat and protective finish around openings in roofing and wall cladding systems. These metal accessories cover exposed edges around doors, windows and other building openings, creating a clean appearance and helping protect connection areas.',
         bullets: Object.freeze([
           'Product Type: Metal Framed Opening Trims.',
@@ -3671,7 +3561,7 @@
       'Valley Gutter Parapet Wall': Object.freeze({
         title: 'Valley Gutter Parapet Wall',
         category: 'Flashings',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Valley%20Gutters%20and%20Parapet%20Wall.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Valley%20Gutters%20and%20Parapet%20Wall.png']),
         desc: 'Eastern Metal Industries manufactures valley gutters for parapet wall roofing systems, designed to collect and channel rainwater from roof areas enclosed by parapet walls. These gutters help manage rainwater drainage, reduce water accumulation and protect roof structures from water-related damage. Available in customised profiles and dimensions to suit specific roofing layouts and project requirements.',
         bullets: Object.freeze([
           'Product Type: Metal Valley Gutters – Parapet Wall.',
@@ -3687,7 +3577,7 @@
       'Butyl Sealant Tape': Object.freeze({
         title: 'Butyl Sealant Tape',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Butyl%20Sealant%20Tape%20Waterproofing%20Guide.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Butyl%20Sealant%20Tape%20Waterproofing%20Guide.png']),
         desc: 'Eastern Metal Industries supplies butyl sealant tape designed to provide reliable sealing and weather protection for roofing, wall cladding and metal building applications. Its flexible, adhesive properties help seal joints, overlaps, gaps and connections, reducing the risk of water and air infiltration.',
         bullets: Object.freeze([
           'Product Type: Butyl Sealant Tape.',
@@ -3702,7 +3592,7 @@
       'Filler Block': Object.freeze({
         title: 'Filler Block',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/filler%20blocks.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/filler%20blocks.png']),
         desc: 'Eastern Metal Industries supplies profiled foam filler blocks designed to match metal roofing and wall cladding sheet profiles. These foam closures help seal gaps beneath roof sheets and at panel connections, reducing the entry of water, dust, wind and insects while providing a neat finishing solution.',
         bullets: Object.freeze([
           'Product Type: Profiled Foam Filler Blocks.',
@@ -3716,7 +3606,7 @@
       'Purlin Tape': Object.freeze({
         title: 'Purlin Tape',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Purlin%20Tape%20Installation%20Showcase.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Purlin%20Tape%20Installation%20Showcase.png']),
         desc: 'Eastern Metal Industries supplies purlin tape designed for use between metal roofing sheets and supporting purlins. It helps seal contact points, reduce water and air infiltration, minimise vibration and provide a cushioning layer between the roofing sheet and the supporting structure.',
         bullets: Object.freeze([
           'Product Type: Purlin Sealing Tape.',
@@ -3732,7 +3622,7 @@
       'Soudal Silicone': Object.freeze({
         title: 'Soudal Silicone',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Soudal%20Silicone%20Sealant%20Showcase.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Soudal%20Silicone%20Sealant%20Showcase.png']),
         desc: 'Eastern Metal Industries supplies Soudal silicone sealants designed for sealing joints and gaps in roofing, cladding and construction applications. These sealants provide flexible and durable sealing, helping protect joints against water and weather exposure. Suitable for various building and installation requirements, depending on the selected product grade.',
         bullets: Object.freeze([
           'Product Type: Soudal Silicone Sealant.',
@@ -3747,7 +3637,7 @@
       'Bolt Assembly': Object.freeze({
         title: 'Bolt Assembly',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Bolt%20Assemblies%20_Image_t63xext63xext63x.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Bolt%20Assemblies%20_Image_t63xext63xext63x.jpeg']),
         desc: 'Eastern Metal Industries supplies bolt assemblies designed for secure fastening and fixing of roofing and wall cladding systems. These assemblies provide reliable connections between metal panels and supporting structures, helping ensure proper installation and stability. Available in different sizes and configurations to suit specific project requirements.',
         bullets: Object.freeze([
           'Product Type: Bolt Assemblies.',
@@ -3763,7 +3653,7 @@
       'Shear Stud': Object.freeze({
         title: 'Shear Stud',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/shearshud_Image_bn0tg4bn0tg4bn0t%20(1).jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/shearshud_Image_bn0tg4bn0tg4bn0t%20(1).jpeg']),
         desc: 'Eastern Metal Industries supplies shear studs designed to provide a strong connection between structural steel beams and concrete slabs in composite construction. These welded steel connectors help transfer shear forces between steel and concrete, supporting composite structural performance. Available in different sizes and specifications to meet project requirements.',
         bullets: Object.freeze([
           'Product Type: Shear Studs.',
@@ -3779,7 +3669,7 @@
       'Threaded Rod': Object.freeze({
         title: 'Threaded Rod',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/threaded%20rod_Image_rx41vbrx41vbrx41.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/threaded%20rod_Image_rx41vbrx41vbrx41.jpeg']),
         desc: 'Eastern Metal Industries supplies threaded rods designed for secure fastening, suspension and support applications in construction and industrial installations. Featuring continuous external threads, these rods allow nuts and other compatible fittings to be installed along their length for flexible fixing and assembly. Available in different sizes, materials and finishes to suit project requirements.',
         bullets: Object.freeze([
           'Product Type: Threaded Rods.',
@@ -3796,7 +3686,7 @@
       'Anchor Bolt': Object.freeze({
         title: 'Anchor Bolt',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Anchor%20bolt.jpg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Anchor%20bolt.jpg']),
         desc: 'Eastern Metal Industries supplies anchor bolts designed to securely connect structural elements, equipment and support systems to concrete foundations. These fasteners provide reliable anchoring for various construction and industrial applications. Available in different shapes, sizes and configurations to meet specific project requirements.',
         bullets: Object.freeze([
           'Product Type: Anchor Bolts.',
@@ -3814,7 +3704,7 @@
       'Blind Rivets': Object.freeze({
         title: 'Blind Rivets',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Blind%20Rivets_Image_mtjwiymtjwiymtjw.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Blind%20Rivets_Image_mtjwiymtjwiymtjw.jpeg']),
         desc: 'Eastern Metal Industries supplies blind rivets designed to join two or more materials securely, especially where access is available from only one side. These fasteners provide a simple and efficient fixing solution for metal sheets, panels and various fabrication applications. Available in different materials, sizes and finishes to suit project requirements.',
         bullets: Object.freeze([
           'Product Type: Blind Rivets (Pop Rivets).',
@@ -3830,7 +3720,7 @@
       'Roof Ventilation Fan': Object.freeze({
         title: 'Roof Ventilation Fan',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/Roof%20Ventilation%20Fans_Image_fe108lfe108lfe10.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Roof%20Ventilation%20Fans_Image_fe108lfe108lfe10.jpeg']),
         desc: 'Eastern Metal Industries supplies roof ventilation fans designed to improve air circulation and remove hot, stale air from industrial and commercial buildings. Installed on rooftops, these fans help support indoor ventilation, reduce heat build-up and improve working conditions. Available in different sizes and configurations to suit specific building and ventilation requirements.',
         bullets: Object.freeze([
           'Product Type: Roof Ventilation Fans.',
@@ -3847,7 +3737,7 @@
       'GRP Down Spout': Object.freeze({
         title: 'GRP Down Spout',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/GRP%20Downspouts_%20Product%20Showcase.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GRP%20Downspouts_%20Product%20Showcase.png']),
         desc: 'Eastern Metal Industries supplies GRP (Glass Reinforced Plastic) downspouts designed to collect and channel rainwater from roof gutters towards designated drainage systems. Made from reinforced composite material, these downspouts offer a lightweight and corrosion-resistant solution for roof drainage applications.',
         bullets: Object.freeze([
           'Product Type: GRP Downspouts.',
@@ -3863,7 +3753,7 @@
       'Surface Protection Film & Printed Tapes': Object.freeze({
         title: 'Surface Protection Film & Printed Tapes',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/EMI%20Surface%20Protection%20Film%20Showcase.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/EMI%20Surface%20Protection%20Film%20Showcase.png']),
         desc: 'Eastern Metal Industries supplies surface protection films and printed tapes designed to protect metal sheets, panels and finished surfaces during manufacturing, handling, storage and transportation. These products help reduce scratches, dust and surface damage while printed tapes can also support product identification and branding.',
         bullets: Object.freeze([
           'Product Type: Surface Protection Films & Printed Tapes.',
@@ -3879,7 +3769,7 @@
       'Saddle Washer': Object.freeze({
         title: 'Saddle Washer',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/saddle%20washers.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/saddle%20washers.jpeg']),
         desc: 'Eastern Metal Industries supplies saddle washers designed to provide secure fastening and support for roofing sheets and profiled metal cladding systems. Their shaped design helps distribute fastening pressure over the sheet profile, supporting a secure fixing and helping reduce the risk of damage to the roofing material.',
         bullets: Object.freeze([
           'Product Type: Saddle Washers.',
@@ -3894,7 +3784,7 @@
       'Roofing Screw': Object.freeze({
         title: 'Roofing Screw',
         category: 'Accessories',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/roofing%20screw.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/roofing%20screw.jpeg']),
         desc: 'Eastern Metal Industries supplies roofing screws designed for secure fastening of metal roofing sheets, wall cladding panels and sandwich panels to supporting structures. These fasteners provide reliable fixing and are available with suitable washer options to help seal fastening points against water penetration.',
         bullets: Object.freeze([
           'Product Type: Roofing Screws.',
@@ -3905,6 +3795,32 @@
           'Washer Options: EPDM Bonded Washers.',
           'Surface Coating: As per customer requirements.',
           'Applications: Metal roofing sheets, wall cladding, sandwich panels and steel structures.'
+        ])
+      }),
+      'GRP Soaker Panel': Object.freeze({
+        title: 'GRP Soaker Panel',
+        category: 'Accessories',
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GRP%20SOAKER%20PANEL%20ACCESSORIES.jpeg']),
+        desc: 'Eastern Metal Industries supplies GRP Soaker Panels designed for roofing systems, skylight installations, roof junctions and weatherproofing applications.',
+        bullets: Object.freeze([
+          'Product Type: GRP Soaker Panels',
+          'Material: GRP (Glass Reinforced Polyester)',
+          'Colour Options: Available as per customer requirements.',
+          'Customisation: Profile, size and finish as per project requirements.',
+          'Applications: Roofing systems, skylight installations, roof junctions and weatherproofing applications.'
+        ])
+      }),
+      'Skylight Panel': Object.freeze({
+        title: 'Skylight Panel',
+        category: 'Accessories',
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/SKYLIGHT%20PANEL%20ACCESSORIES.jpeg']),
+        desc: 'Eastern Metal Industries supplies Skylight Panels designed for roofing systems, industrial buildings, warehouses, factories and commercial buildings.',
+        bullets: Object.freeze([
+          'Product Type: Skylight Panels',
+          'Material: GRP (Glass Reinforced Polyester)',
+          'Colour Options: Available as per customer requirements.',
+          'Customisation: Size and finish as per project requirements.',
+          'Applications: Roofing systems, industrial buildings, warehouses, factories and commercial buildings'
         ])
       }),
       'Z Purlin': Object.freeze({
@@ -3928,7 +3844,7 @@
       'C Purlin': Object.freeze({
         title: 'C Purlin',
         category: 'Z & C Purlins',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/c%20purlin.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/c%20purlin.jpeg']),
         desc: 'Eastern Metal Industries manufactures C purlins designed to provide structural support for roofing and wall cladding systems. Manufactured from cold-formed steel, these C-shaped sections offer a practical and versatile solution for supporting roof and wall sheeting in industrial, commercial and warehouse buildings.',
         bullets: Object.freeze([
           'Product Type: C Purlins.',
@@ -3943,14 +3859,14 @@
         ])
       }),
       'MS Round Pipe': Object.freeze({
-        title: 'MS Round Pipe',
+        title: 'MS Round Pipes – Circular Hollow Sections (CHS)',
         category: 'Pipe and Tubes',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/ms%20round%20pipe.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/MS%20ROUND%20PIPE.jpeg']),
         desc: 'Eastern Metal Industries supplies Mild Steel (MS) round pipes designed for structural, fabrication and general engineering applications. These pipes provide strength, durability and versatility for various construction and industrial requirements. Available in different sizes and specifications to suit project needs.',
         bullets: Object.freeze([
-          'Product Type: MS Round Pipes.',
-          'Material: Mild Steel (MS).',
-          'Shape: Circular / Round.',
+          'Product Type: MS Round Pipes / MS Circular Hollow Sections (CHS)',
+          'Material: Mild Steel (MS)',
+          'Shape: Circular / Round',
           'Outer Diameter: As per customer requirements.',
           'Wall Thickness: As per customer requirements.',
           'Pipe Length: As per customer requirements.',
@@ -3960,96 +3876,109 @@
         ])
       }),
       'GI Round Pipe': Object.freeze({
-        title: 'GI Round Pipe',
+        title: 'GI Round Pipes – Circular Hollow Sections (CHS)',
         category: 'Pipe and Tubes',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/gi%20round%20pipe.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GI%20ROUND%20PIPE.jpeg']),
         desc: 'Eastern Metal Industries supplies Galvanized Iron (GI) round pipes designed for structural, fabrication and general-purpose applications. Featuring a protective zinc coating, these pipes offer corrosion resistance and durability for various construction and industrial requirements.',
         bullets: Object.freeze([
-          'Product Type: GI Round Pipes.',
-          'Material: Galvanized Steel.',
-          'Shape: Circular / Round.',
+          'Product Type: GI Round Pipes / GI Circular Hollow Sections (CHS)',
+          'Material: Galvanised Steel',
+          'Shape: Circular / Round',
           'Outer Diameter: As per customer requirements.',
           'Wall Thickness: As per customer requirements.',
           'Pipe Length: As per customer requirements.',
-          'Zinc Coating: As per customer requirements.',
-          'Surface Finish: Galvanized Finish.',
+          'Surface Finish: Zinc-coated galvanised finish.',
           'Grade: As per customer requirements.',
-          'Applications: Structural frameworks, fencing, handrails, construction, fabrication and general engineering works.'
+          'Applications: Structural fabrication, construction, industrial frameworks, fencing, handrails and general engineering works.'
         ])
       }),
       'MS Square Tube': Object.freeze({
-        title: 'MS Square Tube',
+        title: 'MS Square Tubes – MS Square Hollow Sections (SHS)',
         category: 'Pipe and Tubes',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/ms%20square%20tube.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/MS%20SQUARE%20TUBE.jpeg']),
         desc: 'Eastern Metal Industries supplies Mild Steel (MS) square tubes designed for structural, fabrication and general engineering applications. Featuring a uniform square profile, these tubes provide strength, durability and versatility for various construction and industrial requirements.',
         bullets: Object.freeze([
-          'Product Type: MS Square Tubes.',
-          'Material: Mild Steel (MS).',
-          'Shape: Square Hollow Section (SHS).',
-          'Section Dimensions: As per customer requirements.',
+          'Product Type: MS Square Tubes / MS Square Hollow Sections (SHS)',
+          'Material: Mild Steel (MS)',
+          'Shape: Square',
+          'Outer Dimensions: As per customer requirements.',
           'Wall Thickness: As per customer requirements.',
           'Tube Length: As per customer requirements.',
           'Surface Finish: As per customer requirements.',
           'Grade: As per customer requirements.',
-          'Applications: Structural frameworks, building construction, fabrication, support structures, furniture and general engineering works.'
+          'Applications: Structural fabrication, construction, industrial frameworks, building structures, support frames and general engineering works.'
         ])
       }),
       'GI Square Tube': Object.freeze({
-        title: 'GI Square Tube',
+        title: 'GI Square Tubes – GI Square Hollow Sections (SHS)',
         category: 'Pipe and Tubes',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/gi%20square%20tube.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GI%20SQUARE%20TUBE.jpeg']),
         desc: 'Eastern Metal Industries supplies Galvanized Iron (GI) square tubes designed for structural, fabrication and general engineering applications. Featuring a protective zinc coating, these tubes offer corrosion resistance and durability for various construction and industrial requirements.',
         bullets: Object.freeze([
-          'Product Type: GI Square Tubes.',
-          'Material: Galvanized Steel.',
-          'Shape: Square Hollow Section (SHS).',
-          'Section Dimensions: As per customer requirements.',
+          'Product Type: GI Square Tubes / GI Square Hollow Sections (SHS)',
+          'Material: Galvanised Steel',
+          'Shape: Square',
+          'Outer Dimensions: As per customer requirements.',
           'Wall Thickness: As per customer requirements.',
           'Tube Length: As per customer requirements.',
-          'Zinc Coating: As per customer requirements.',
-          'Surface Finish: Galvanized Finish.',
+          'Surface Finish: Zinc-coated galvanised finish.',
           'Grade: As per customer requirements.',
-          'Applications: Structural frameworks, fencing, support structures, building construction, fabrication and general engineering works.'
+          'Applications: Structural fabrication, construction, industrial frameworks, building structures, support frames and general engineering works.'
         ])
       }),
       'MS Rectangular Tube': Object.freeze({
-        title: 'MS Rectangular Tube',
+        title: 'MS Rectangular Tubes – MS Rectangular Hollow Sections (RHS)',
         category: 'Pipe and Tubes',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/ms%20rectangular%20%20tubes.jpeg?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/MS%20RECTANGULAR%20TUBE.jpeg']),
         desc: 'Eastern Metal Industries supplies Mild Steel (MS) rectangular tubes designed for structural, fabrication and general engineering applications. Featuring a uniform rectangular hollow profile, these tubes provide strength, durability and versatility for various construction and industrial requirements.',
         bullets: Object.freeze([
-          'Product Type: MS Rectangular Tubes.',
-          'Material: Mild Steel (MS).',
-          'Shape: Rectangular Hollow Section (RHS).',
-          'Section Dimensions: As per customer requirements.',
+          'Product Type: MS Rectangular Tubes / MS Rectangular Hollow Sections (RHS)',
+          'Material: Mild Steel (MS)',
+          'Shape: Rectangular',
+          'Outer Dimensions: As per customer requirements.',
           'Wall Thickness: As per customer requirements.',
           'Tube Length: As per customer requirements.',
           'Surface Finish: As per customer requirements.',
           'Grade: As per customer requirements.',
-          'Applications: Structural frameworks, building construction, fabrication, support structures, gates, frames and general engineering works.'
+          'Applications: Structural fabrication, construction, industrial frameworks, building structures, support frames and general engineering works.'
         ])
       }),
       'GI Rectangular Tube': Object.freeze({
-        title: 'GI Rectangular Tube',
+        title: 'GI Rectangular Tubes – GI Rectangular Hollow Sections (RHS)',
         category: 'Pipe and Tubes',
-        images: Object.freeze(['https://github.com/sabeerqatech/EMI-website-create-images/blob/main/gi%20rectangular%20tube.png?raw=true']),
+        images: Object.freeze(['https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GI%20RECTANGULAR%20%20TUBE.jpeg']),
         desc: 'Eastern Metal Industries supplies Galvanized Iron (GI) rectangular tubes designed for structural, fabrication and general engineering applications. Featuring a protective zinc coating, these tubes offer corrosion resistance and durability for various construction and industrial requirements.',
         bullets: Object.freeze([
-          'Product Type: GI Rectangular Tubes.',
-          'Material: Galvanized Steel.',
-          'Shape: Rectangular Hollow Section (RHS).',
-          'Section Dimensions: As per customer requirements.',
+          'Product Type: GI Rectangular Tubes / GI Rectangular Hollow Sections (RHS)',
+          'Material: Galvanised Steel',
+          'Shape: Rectangular',
+          'Outer Dimensions: As per customer requirements.',
           'Wall Thickness: As per customer requirements.',
           'Tube Length: As per customer requirements.',
-          'Zinc Coating: As per customer requirements.',
-          'Surface Finish: Galvanized Finish.',
+          'Surface Finish: Zinc-coated galvanised finish.',
           'Grade: As per customer requirements.',
-          'Applications: Structural frameworks, fencing, support structures, building construction, fabrication and general engineering works.'
+          'Applications: Structural fabrication, construction, industrial frameworks, building structures, support frames and general engineering works.'
         ])
       })
     });
 
     window.EMI_LOCKED_PRODUCT_CATALOGUE = EMI_LOCKED_PRODUCT_CATALOGUE;
+
+    // Preload product images in background so opening any product modal renders its image instantaneously
+    (function preloadProductCatalogImages() {
+      const seen = new Set();
+      Object.values(EMI_LOCKED_PRODUCT_CATALOGUE).forEach(entry => {
+        if (!entry || !Array.isArray(entry.images)) return;
+        entry.images.forEach(rawUrl => {
+          const url = normalizeGalleryUrl(rawUrl);
+          if (!url || seen.has(url)) return;
+          seen.add(url);
+          const preImg = new Image();
+          preImg.decoding = 'async';
+          preImg.src = url;
+        });
+      });
+    })();
 
     window.openProductDetailModal = function (title, category, imageOrList, desc, bullets) {
       const modal = document.getElementById('productDetailModal');
@@ -4099,10 +4028,11 @@
           slot.box.classList.remove('hidden');
           delete slot.img.dataset.ss2Tried;
           delete slot.img.dataset.doorHoodTried;
+          delete slot.img.dataset.img29Tried;
+          delete slot.img.dataset.all75Tried;
           slot.img.onerror = function () {
-            if (window.handleDoorHoodTrimImgError(this)) return;
-            if (window.handleGallery29ImgError(this)) return;
-            if (typeof applySingleSkinPic2Fallback === 'function' && applySingleSkinPic2Fallback(this)) return;
+            if (window.handleAnyGalleryImageRetry && window.handleAnyGalleryImageRetry(this)) return;
+            if (typeof window.applySingleSkinPic2Fallback === 'function' && window.applySingleSkinPic2Fallback(this)) return;
             if (this.src.includes('-768x481.png')) {
               this.onerror = null;
               this.src = this.src.replace('-768x481.png', '.png');
@@ -4151,7 +4081,7 @@
         window.openProductDetailModal(
           productName,
           'Eastern Metal Industries',
-          ['https://easternmetalindustries.com/wp-content/uploads/2025/11/57E99DC0-10E7-4555-BD99-9D74432570AF-1-scaled.jpeg'],
+          [],
           'Manufactured and supplied by Eastern Metal Industries – Sole Proprietorship L.L.C. in Al Ain, UAE to project-specific dimensions, gauges, and finishes.',
           ['Custom sizes, thicknesses, and finishes available to meet project specifications.']
         );
@@ -4215,14 +4145,13 @@
       {
         category: 'Insulated Panels',
         items: [
-          'Composite Roof Panel',
+          'Composite Panel',
           'Tile Roof Panel',
           'Tongue and Groove Wall Panel',
           'Concealed Fastener Wall Panel',
           'Slip Joint Panel',
           'Cam Lock Panel',
-          'Floor Panel',
-          'Rock Wool'
+          'Floor Panel'
         ]
       },
       {
@@ -4235,12 +4164,7 @@
         category: 'Hot Rolled Steel Building',
         items: [
           'Hot Rolled Sheets',
-          'Cold Rolled Sheets'
-        ]
-      },
-      {
-        category: 'G.I Sheets',
-        items: [
+          'Cold Rolled Sheets',
           'GI Sheets'
         ]
       },
@@ -4250,10 +4174,7 @@
           'PU Duct Foam Board',
           'PU Foam Board',
           'Single Skin Skylight',
-          'Double Skin Skylight',
-          'Skylight Panel',
-          'GRP Soaker Panel',
-          'Curved Roofing Solutions'
+          'Double Skin Skylight'
         ]
       },
       {
@@ -4289,7 +4210,9 @@
           'GRP Down Spout',
           'Surface Protection Film & Printed Tapes',
           'Saddle Washer',
-          'Roofing Screw'
+          'Roofing Screw',
+          'GRP Soaker Panel',
+          'Skylight Panel'
         ]
       },
       {
@@ -4438,7 +4361,7 @@
         } catch (err) {}
       }
     };
-// ... existing code ... -->
+
     // 7. URL HASH & BROWSER BACK/FORWARD ROUTING SYNCHRONIZATION
     const ABOUT_VIEW_HASHES = {
       'about-overview': '#about-overview',
@@ -4484,7 +4407,7 @@
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Cap%20Trim%20Roofing%20Finishing%20Guide%20(1).png', caption: 'Cap Trim Roofing Finishing' },
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Corner%20Trim_%20Clean%20Finishing,%20Lasting%20Protection.png', caption: 'Corner Trim Finishing' },
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Eave%20Gutters_%20Collect,%20Channel,%20Protect.png', caption: 'Metal Eave Gutters' },
-      { url: 'https://github.com/sabeerqatech/EMI-website-create-images/blob/main/door-hood-trim.jpg.jpg?raw=true', caption: 'Door Hood Trim' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/door-hood-trim.jpg.jpg', caption: 'Door Hood Trim' },
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Drip%20Trims_%20Clean%20Water%20Protection.png', caption: 'Drip Trim Water Protection' },
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Downspouts.png.jpg', caption: 'Metal Downspouts' },
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Gable%20Trims_%20Product%20and%20Installation.png', caption: 'Gable Trim Profile & Installation' },
@@ -4508,17 +4431,34 @@
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/saddle%20washers.jpeg', caption: 'Profiled Saddle Washers' },
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/roofing%20screw.jpeg', caption: 'Self-Drilling Roofing Screws' },
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/c%20purlin.jpeg', caption: 'Galvanized C Purlins' },
-      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/ms%20round%20pipe.jpeg', caption: 'MS Round Pipes' },
-      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/gi%20round%20pipe.jpeg', caption: 'GI Round Pipes' },
-      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/ms%20square%20tube.jpeg', caption: 'MS Square Tubes' },
-      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/gi%20square%20tube.jpeg', caption: 'GI Square Tubes' },
-      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/ms%20rectangular%20%20tubes.jpeg', caption: 'MS Rectangular Tubes' },
-      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/gi%20rectangular%20tube.png', caption: 'GI Rectangular Tubes' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/MS%20ROUND%20PIPE.jpeg', caption: 'MS Round Pipes' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GI%20ROUND%20PIPE.jpeg', caption: 'GI Round Pipes' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/MS%20SQUARE%20TUBE.jpeg', caption: 'MS Square Tubes' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GI%20SQUARE%20TUBE.jpeg', caption: 'GI Square Tubes' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/MS%20RECTANGULAR%20TUBE.jpeg', caption: 'MS Rectangular Tubes' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GI%20RECTANGULAR%20%20TUBE.jpeg', caption: 'GI Rectangular Tubes' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/FLOOR%20DECKING%20SHEET.jpeg', caption: 'Floor Decking Sheets' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GI%20SHEETS.jpeg', caption: 'Galvanised Iron (GI) Sheets' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Hot%20rolled%20sheets.jpeg', caption: 'Hot Rolled Steel Sheets' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/cold%20rolled%20sheets.jpeg', caption: 'Cold Rolled Steel Sheets' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/PU%20DUCT%20FOAM%20BOARD.jpeg', caption: 'PU Duct Foam Board' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/PU%20FOAM%20BOARD.jpeg', caption: 'PU Foam Board' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/SINGLE%20SKIN%20SHEET%20GRP.jpeg', caption: 'Single Skin Skylight (GRP)' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/DOUBLE%20SKIN%20SKYLIGHT%20SHEET%20PUR.jpeg', caption: 'Double Skin Skylight (PUR)' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/GRP%20SOAKER%20PANEL%20ACCESSORIES.jpeg', caption: 'GRP Soaker Panel' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/SKYLIGHT%20PANEL%20ACCESSORIES.jpeg', caption: 'GRP Skylight Panel' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/roof%20sandwich%20panel.jpg', caption: 'Roof Sandwich Panel' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/wall%20sandwich%20panel.jpg', caption: 'Wall Sandwich Panel' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Tile%20roof%20panel.jpg', caption: 'Insulated Tile Roof Panel' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/Tongue%20and%20groove%20wall%20panel.jpeg', caption: 'Tongue & Groove Wall Panel' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/concealed%20fastener%20wall%20panel.jpeg', caption: 'Concealed Fastener Wall Panel' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/cam%20lock%20wall%20panel.jpeg', caption: 'Cam Lock Wall Panel' },
+      { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/floor%20panel%20-%2001.jpeg', caption: 'Insulated Floor Panel' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2023/03/High-Resolution-Picture-1-for-single-skin-profile-sheet-page.jpg', caption: 'Single Skin Profile Sheet – High Resolution' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2023/03/ss.jpg', caption: 'Single Skin Profile Detail' },
-      { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/10-2.png', caption: 'Metal Cladding & Roofing Sheet' },
+      { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/rof-sand.png', caption: 'Metal Cladding & Roofing Sheet' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/11-1.png', caption: 'Industrial Roofing Profile' },
-      { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/12-1.png', caption: 'Corrugated Wall Cladding Sheet' },
+      { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/130-scaled.jpeg', caption: 'Corrugated Wall Cladding Sheet' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/13-1.png', caption: 'Structural Steel Decking Profile' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/14-1.png', caption: 'Insulated Wall Cladding System' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/15-1.png', caption: 'Cold Storage Panel Installation' },
@@ -4527,7 +4467,7 @@
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/18-1.png', caption: 'Precision Sheet Cutting & Stacking' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/19-1.png', caption: 'Warehouse Roofing & Cladding Envelope' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/20-1.png', caption: 'Custom Flashing & Trim Fabrication' },
-      { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/21-1.png', caption: 'Pre-Painted Steel Coil Inventory' },
+      { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/4B348E01-C113-4737-85E9-2D93B836209C-scaled.jpeg', caption: 'Pre-Painted Steel Coil Inventory' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/22-1.png', caption: 'Secondary Steel Purlin Framing' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/23-1.png', caption: 'Insulated Roof Panel Joint Detail' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/24-1.png', caption: 'Industrial Facility – Eastern Metal Industries' },
@@ -4535,7 +4475,7 @@
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/26-1.png', caption: 'Commercial Building Envelope Solutions' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/27-1.png', caption: 'Quality Inspection & Testing' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/28-1.png', caption: 'Galvanized Steel Sheet Bundles' },
-      { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/29-1.png', caption: 'Architectural Roof Tile Profile' },
+      { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/E8F8FD78-64D3-4E12-A371-11C2E434969F-scaled.jpeg', caption: 'Architectural Roof Tile Profile' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/30-1.png', caption: 'Eastern Metal Industries – Al Ain Industrial City 1' }
     ].map(item => ({
       url: normalizeGalleryUrl(item.url),
