@@ -1370,11 +1370,11 @@
           </div>
         </article>
 
-        <!-- Slide 3: Bottom-Anchored Framing – Roofing, Cladding & Structural Steel -->
-        <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 6: Roofing and Cladding" aria-hidden="true">
+        <!-- Slide 3: Bottom-Anchored Framing – Insulated Sandwich Panel Production -->
+        <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 6: Insulated Sandwich Panels" aria-hidden="true">
           <img
-            src="https://easternmetalindustries.com/wp-content/uploads/2025/12/198.png"
-            alt="Roll-formed metal roofing sheets and structural steel sections"
+            src="https://github.com/sabeerqatech/EMI-website-create-images/blob/main/SANDWICH%20PANEL%20PHOTO%20FACTORY%20IMAGE.jpg?raw=true"
+            alt="Insulated sandwich panel manufacturing line at Eastern Metal Industries"
             loading="lazy"
             decoding="async"
             class="hero-slide-bg"
@@ -1386,18 +1386,18 @@
               <div class="lg:col-span-8">
                 <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-slate-100 mb-3 sm:mb-4">
                   <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
-                  <span>Roofing, Cladding &amp; Secondary Framing</span>
+                  <span>Continuous Lamination &amp; Insulated Core</span>
                 </div>
                 <h2 class="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12] sm:leading-[1.08] text-white">
-                  Strength in Every Profile
+                  Precision Sandwich Panel Manufacturing
                 </h2>
               </div>
               <div class="lg:col-span-4 space-y-3 sm:space-y-4">
                 <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
-                  Single-skin aluminium and GI profiled sheets, floor decking profiles, and Z &amp; C purlins cut to exact project specifications.
+                  High-density PIR, PUR, and Rockwool composite roof and wall panels manufactured in Al Ain to exact project thicknesses and lengths.
                 </p>
-                <a href="#products" onclick="filterProducts('structural')" class="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accenthover text-white font-bold text-sm px-6 py-3 rounded-md shadow-lg transition">
-                  <span>View Structural &amp; Roofing Range</span>
+                <a href="#products" onclick="filterProducts('insulated')" class="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accenthover text-white font-bold text-sm px-6 py-3 rounded-md shadow-lg transition">
+                  <span>Explore Sandwich Panels</span>
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
               </div>
@@ -1408,7 +1408,7 @@
         <!-- Slide 4: Right-Aligned Glass Card – ISO Certified Manufacturing -->
         <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="Slide 4 of 6: Manufacturing Quality" aria-hidden="true">
           <img
-            src="https://easternmetalindustries.com/wp-content/uploads/2025/11/4B348E01-C113-4737-85E9-2D93B836209C-scaled.jpeg"
+            src="https://easternmetalindustries.com/wp-content/uploads/2025/12/198.png"
             alt="Finished steel coils and quality-controlled manufacturing operations at EMI"
             loading="lazy"
             decoding="async"
@@ -2864,21 +2864,38 @@
     if (heroViewport) {
       let heroTouchStartX = 0;
       let heroTouchStartY = 0;
+      let lastHeroTouchTime = 0;
       heroViewport.addEventListener('touchstart', (e) => {
+        lastHeroTouchTime = Date.now();
         heroTouchStartX = e.changedTouches[0].screenX;
         heroTouchStartY = e.changedTouches[0].screenY;
       }, { passive: true });
       heroViewport.addEventListener('touchend', (e) => {
+        lastHeroTouchTime = Date.now();
         const diffX = e.changedTouches[0].screenX - heroTouchStartX;
         const diffY = e.changedTouches[0].screenY - heroTouchStartY;
         if (Math.abs(diffX) > 45 && Math.abs(diffX) > Math.abs(diffY)) {
           if (diffX < 0) nextSlide(true);
           else prevSlide(true);
         }
+        resetHeroTimer();
       }, { passive: true });
-      heroViewport.addEventListener('mouseenter', () => { if (heroAutoTimer) clearInterval(heroAutoTimer); });
+      heroViewport.addEventListener('mouseenter', (e) => {
+        if (Date.now() - lastHeroTouchTime < 800) return;
+        if (e && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+        if (heroAutoTimer) clearInterval(heroAutoTimer);
+      });
       heroViewport.addEventListener('mouseleave', () => { resetHeroTimer(); });
     }
+    // Preload all hero slide images so transitions never lag or stall
+    slides.forEach((slideEl) => {
+      const bgImg = slideEl.querySelector('img.hero-slide-bg');
+      if (bgImg && bgImg.src) {
+        bgImg.loading = 'eager';
+        const pre = new Image();
+        pre.src = bgImg.src;
+      }
+    });
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         if (heroAutoTimer) clearInterval(heroAutoTimer);
@@ -4649,6 +4666,8 @@
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/concealed%20fastener%20wall%20panel.jpeg', caption: 'Concealed Fastener Wall Panel' },
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/cam%20lock%20wall%20panel.jpeg', caption: 'Cam Lock Wall Panel' },
       { url: 'https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/floor%20panel%20-%2001.jpeg', caption: 'Insulated Floor Panel' },
+      { url: 'https://github.com/sabeerqatech/EMI-website-create-images/blob/main/sandwich%20panel%20curved%20-1%20(1).jpg?raw=true', caption: 'Curved Insulated Sandwich Panel' },
+      { url: 'https://github.com/sabeerqatech/EMI-website-create-images/blob/main/sandwich%20panel%20curved%20-1%20(2).jpg?raw=true', caption: 'Curved Insulated Sandwich Panel' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2023/03/High-Resolution-Picture-1-for-single-skin-profile-sheet-page.jpg', caption: 'Single Skin Profile Sheet – High Resolution' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2023/03/ss.jpg', caption: 'Single Skin Profile Detail' },
       { url: 'https://easternmetalindustries.com/wp-content/uploads/2025/11/rof-sand.png', caption: 'Metal Cladding & Roofing Sheet' },
