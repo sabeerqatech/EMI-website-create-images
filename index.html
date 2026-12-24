@@ -1304,8 +1304,8 @@
                   <span>Discover EMI</span>
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
-                <a href="#contact" onclick="focusProductSelect('General Enquiry')" class="min-h-[44px] inline-flex items-center justify-center bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold text-sm sm:text-base px-5 sm:px-6 py-3 sm:py-3.5 rounded-md transition duration-200">
-                  Request Quotation
+                <a href="#all-products" data-nav-action="all-products" onclick="openAllProductsPage(event)" class="min-h-[44px] inline-flex items-center justify-center bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold text-sm sm:text-base px-5 sm:px-6 py-3 sm:py-3.5 rounded-md transition duration-200">
+                  Explore All Products
                 </a>
               </div>
             </div>
@@ -1350,16 +1350,18 @@
 
         <!-- Slide 3: Bottom-Anchored Framing – Insulated Sandwich Panel Production -->
         <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="Slide 3 of 6: Insulated Sandwich Panels" aria-hidden="true">
-          <img
-            src="https://github.com/sabeerqatech/EMI-website-create-images/blob/main/SANDWICH%20PANEL%20PHOTO%20FACTORY%20IMAGE.jpg?raw=true"
-            alt="Insulated sandwich panel manufacturing line at Eastern Metal Industries"
-            loading="lazy"
-            decoding="async"
-            class="hero-slide-bg"
-          />
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0A1726]/95 via-[#10243A]/78 to-[#10243A]/40"></div>
+          <a href="#products" onclick="filterProducts('insulated')" aria-label="Explore Insulated Panels" class="absolute inset-0 block z-0 cursor-pointer">
+            <img
+              src="https://github.com/sabeerqatech/EMI-website-create-images/blob/main/SANDWICH%20PANEL%20PHOTO%20FACTORY%20IMAGE.jpg?raw=true"
+              alt="Insulated sandwich panel manufacturing line at Eastern Metal Industries"
+              loading="lazy"
+              decoding="async"
+              class="hero-slide-bg"
+            />
+          </a>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0A1726]/95 via-[#10243A]/78 to-[#10243A]/40 pointer-events-none"></div>
 
-          <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center sm:items-end pb-20 sm:pb-24">
+          <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center sm:items-end pb-20 sm:pb-24 pointer-events-none">
             <div class="hero-slide-content w-full grid lg:grid-cols-12 gap-4 sm:gap-6 items-end">
               <div class="lg:col-span-8">
                 <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-slate-100 mb-3 sm:mb-4">
@@ -1374,8 +1376,8 @@
                 <p class="text-sm sm:text-base text-slate-200 leading-relaxed">
                   High-density PIR, PUR, and Rockwool composite roof and wall panels manufactured in Al Ain to exact project thicknesses and lengths.
                 </p>
-                <a href="#products" onclick="filterProducts('insulated')" class="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accenthover text-white font-bold text-sm px-6 py-3 rounded-md shadow-lg transition">
-                  <span>Explore Sandwich Panels</span>
+                <a href="#products" onclick="filterProducts('insulated')" class="pointer-events-auto min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-accent hover:bg-accenthover text-white font-bold text-sm px-6 py-3 rounded-md shadow-lg transition">
+                  <span>Explore Insulated Panels</span>
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
               </div>
@@ -1456,17 +1458,19 @@
 
         <!-- Slide 6: Sandwich Panel Photo Slide -->
         <article class="hero-slide" role="group" aria-roledescription="slide" aria-label="Slide 6 of 6: Sandwich Panel Solutions" aria-hidden="true">
-          <img
-            src="https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/sandwich%20panel%20photo.jpeg"
-            alt="Insulated sandwich panel manufactured by Eastern Metal Industries"
-            loading="lazy"
-            decoding="async"
-            class="hero-slide-bg"
-          />
-          <div class="absolute inset-0 bg-gradient-to-r from-[#0A1726]/95 via-[#10243A]/85 to-[#10243A]/45"></div>
-          <div class="absolute inset-0 bg-gradient-to-t from-[#0A1726]/85 via-transparent to-[#0A1726]/35"></div>
+          <a href="#products" onclick="filterProducts('insulated')" aria-label="Explore Insulated Panels" class="absolute inset-0 block z-0 cursor-pointer">
+            <img
+              src="https://raw.githubusercontent.com/sabeerqatech/EMI-website-create-images/main/sandwich%20panel%20photo.jpeg"
+              alt="Insulated sandwich panel manufactured by Eastern Metal Industries"
+              loading="lazy"
+              decoding="async"
+              class="hero-slide-bg"
+            />
+          </a>
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0A1726]/95 via-[#10243A]/85 to-[#10243A]/45 pointer-events-none"></div>
+          <div class="absolute inset-0 bg-gradient-to-t from-[#0A1726]/85 via-transparent to-[#0A1726]/35 pointer-events-none"></div>
 
-          <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center">
+          <div class="relative z-10 h-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center pointer-events-none">
             <div class="hero-slide-content max-w-2xl lg:max-w-3xl pt-4 pb-20 sm:pb-12">
               <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-[11px] sm:text-xs font-bold uppercase tracking-wider sm:tracking-widest text-slate-100 mb-4 sm:mb-5">
                 <span class="w-2 h-2 rounded-full bg-accent shrink-0"></span>
@@ -1479,11 +1483,11 @@
                 Precision-engineered insulated sandwich panels manufactured for thermal efficiency, structural durability, and reliable project execution.
               </p>
               <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
-                <a href="#products" onclick="filterProducts('insulated')" class="min-h-[44px] inline-flex items-center justify-center gap-2 bg-accent hover:bg-accenthover text-white font-bold text-sm sm:text-base px-6 sm:px-7 py-3 sm:py-3.5 rounded-md shadow-lg shadow-black/25 transition duration-200 hover:-translate-y-0.5">
-                  <span>Explore Sandwich Panels</span>
+                <a href="#products" onclick="filterProducts('insulated')" class="pointer-events-auto min-h-[44px] inline-flex items-center justify-center gap-2 bg-accent hover:bg-accenthover text-white font-bold text-sm sm:text-base px-6 sm:px-7 py-3 sm:py-3.5 rounded-md shadow-lg shadow-black/25 transition duration-200 hover:-translate-y-0.5">
+                  <span>Explore Insulated Panels</span>
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
                 </a>
-                <a href="#contact" onclick="focusProductSelect('Composite Roof Panel')" class="min-h-[44px] inline-flex items-center justify-center bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold text-sm sm:text-base px-5 sm:px-6 py-3 sm:py-3.5 rounded-md transition duration-200">
+                <a href="#contact" onclick="focusProductSelect('Composite Roof Panel')" class="pointer-events-auto min-h-[44px] inline-flex items-center justify-center bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/30 text-white font-semibold text-sm sm:text-base px-5 sm:px-6 py-3 sm:py-3.5 rounded-md transition duration-200">
                   Request Quotation
                 </a>
               </div>
