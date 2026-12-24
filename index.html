@@ -1126,20 +1126,6 @@
         <!-- Responsive Photo Grid -->
         <div id="aboutGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 sm:gap-4"></div>
 
-        <!-- Post-Close Product Enquiry CTA Revealed Below Gallery -->
-        <div id="galleryPostCloseInquiryBar" class="hidden pt-2">
-          <div class="bg-[#102B46] text-white rounded-xl p-4 sm:p-5 border border-[#C5CBD1]/25 shadow-md flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3.5">
-            <div class="min-w-0">
-              <div class="text-[11px] font-extrabold uppercase tracking-widest text-[#D97724]">Viewed Gallery Product</div>
-              <div id="galleryLastViewedTitle" class="text-sm sm:text-base font-bold text-white truncate mt-0.5"></div>
-            </div>
-            <button type="button" id="galleryEnquireProductBtn" onclick="openInquiryForLastViewedProduct()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#D97724] hover:bg-[#CF8321] text-white text-xs sm:text-sm font-extrabold px-5 py-3 rounded-lg shadow transition active:scale-[0.99] shrink-0">
-              <span>Enquire About This Product</span>
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
-            </button>
-          </div>
-        </div>
-
         <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
           <button type="button" onclick="closeAboutPage()" class="inline-flex items-center justify-center bg-navy hover:bg-corpblue text-white font-bold text-sm px-6 py-3 rounded-md transition">
             Back to Main Website
@@ -1250,10 +1236,6 @@
         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
       </button>
     </div>
-
-    <div class="max-w-4xl w-full mx-auto text-center text-white px-2 shrink-0">
-      <div id="productViewerCaption" class="font-bold text-xs sm:text-base text-slate-100 truncate"></div>
-    </div>
   </div>
 
   <!-- Full-Screen Lightbox Modal for Gallery -->
@@ -1283,10 +1265,6 @@
       <button type="button" onclick="nextGallerySlide()" aria-label="Next Image" class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-[#102B46]/90 hover:bg-[#D97724] text-white flex items-center justify-center border border-white/20 shadow-lg transition shrink-0 z-10 ml-1.5 sm:ml-4">
         <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
       </button>
-    </div>
-
-    <div class="max-w-4xl w-full mx-auto text-center text-white px-2 shrink-0">
-      <div id="lightboxCaption" class="font-bold text-xs sm:text-base text-slate-100 truncate"></div>
     </div>
   </div>
 
@@ -4717,9 +4695,6 @@
                 <img src="${slide.url}" alt="${safeCap}" loading="lazy" decoding="async" onerror="if(window.handleAnyGalleryImageRetry(this))return;handleGalleryImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                 <span class="absolute top-2 left-2 px-2 py-0.5 rounded bg-deepnavy/80 text-white text-[10px] font-bold tabular-nums">${String(idx + 1).padStart(2, '0')}</span>
               </div>
-              <div class="p-2.5 bg-white flex-1 flex items-center justify-between gap-1.5">
-                <span class="text-xs font-bold text-navy group-hover:text-corpblue line-clamp-2">${safeCap}</span>
-              </div>
             </button>
           `;
         }).join('');
@@ -4735,9 +4710,6 @@
               <div class="aspect-[4/3] w-full bg-lightbg overflow-hidden relative">
                 <img src="${slide.url}" alt="${safeCap}" loading="lazy" decoding="async" onerror="if(window.handleAnyGalleryImageRetry(this))return;handleGalleryImageError(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                 <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded bg-deepnavy/85 text-accent text-[10px] font-extrabold">Zoom ↗</span>
-              </div>
-              <div class="p-3 bg-white flex-1">
-                <div class="text-xs sm:text-sm font-bold text-navy group-hover:text-corpblue line-clamp-2">${safeCap}</div>
               </div>
             </button>
           `;
@@ -4790,12 +4762,6 @@
       const modal = document.getElementById('galleryLightboxModal');
       if (modal) modal.classList.add('hidden');
       document.body.style.overflow = '';
-      if (lastViewedGalleryCaption) {
-        const bar = document.getElementById('galleryPostCloseInquiryBar');
-        const titleEl = document.getElementById('galleryLastViewedTitle');
-        if (titleEl) titleEl.textContent = lastViewedGalleryCaption;
-        if (bar) bar.classList.remove('hidden');
-      }
     };
 
     window.nextGallerySlide = function () {
