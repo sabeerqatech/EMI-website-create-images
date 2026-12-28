@@ -1,0 +1,488 @@
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      color: #10243A;
+      background-color: #FFFFFF;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Mobile Touch & Overflow Guardrails */
+    img, iframe, video {
+      max-width: 100%;
+    }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-padding-top: 6rem;
+    }
+    body {
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+    }
+    @media (max-width: 640px) {
+      input, select, textarea {
+        font-size: 16px !important; /* Prevents iOS Safari auto-zoom on input focus */
+      }
+      .hero-slider-viewport {
+        min-height: 480px;
+        min-height: min(82dvh, 620px);
+        height: auto;
+      }
+      .hero-slide-content {
+        width: 100%;
+      }
+    }
+
+    /* Section scroll clearance on mobile/tablet so fixed headers never overlap headings */
+    @media (max-width: 1023px) {
+      section[id], article[id] {
+        scroll-margin-top: 5.75rem;
+      }
+    }
+
+    /* Section 1: Hero Slider Styles */
+    .hero-slider-viewport {
+      position: relative;
+      width: 100%;
+      min-height: 540px;
+      height: clamp(540px, 80vh, 840px);
+      height: clamp(540px, 80dvh, 840px);
+      background-color: #0A1726;
+      overflow: hidden;
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      visibility: hidden;
+      z-index: 0;
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s ease;
+      pointer-events: none;
+    }
+    .hero-slide.active {
+      opacity: 1;
+      visibility: visible;
+      z-index: 10;
+      pointer-events: auto;
+    }
+    .hero-slide-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.0);
+      transition: transform 6.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .hero-slide.active .hero-slide-bg {
+      will-change: transform;
+      transform: scale(1.06);
+    }
+    .hero-slide-content {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.7s ease 0.16s, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.16s;
+    }
+    .hero-slide.active .hero-slide-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @keyframes heroProgressFill {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .hero-paused .hero-progress-active { animation-play-state: paused; }
+    .hero-paused .hero-slide-bg { will-change: auto; }
+    .hero-progress-active {
+      transform-origin: left center;
+      animation: heroProgressFill 5s linear forwards;
+    }
+
+    /* Desktop Dropdown & Subtle Scroll Reveal */
+    .dropdown-panel {
+      display: none;
+    }
+    .group:hover .dropdown-panel,
+    .group:focus-within .dropdown-panel {
+      display: block;
+    }
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Blueprint Grid Pattern for Engineering Sections */
+    .dark-architectural-grid {
+      background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Click-to-Fade Capability Cards (#102B46, #D97724, #C5CBD1, #FFFFFF) */
+    .cap-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      user-select: none;
+      transition:
+        background-color 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.45s ease,
+        border-color 0.45s ease,
+        box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .cap-card * {
+      transition:
+        color 0.45s ease,
+        background-color 0.45s ease,
+        border-color 0.45s ease,
+        opacity 0.45s ease,
+        transform 0.45s ease,
+        width 0.45s ease;
+    }
+
+    /* Card 01: Technical Blueprint Grid Identity */
+    .cap-card-01 {
+      background-color: rgba(11, 31, 52, 0.88);
+      background-image:
+        linear-gradient(to right, rgba(197, 203, 209, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(197, 203, 209, 0.09) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border: 1px solid rgba(197, 203, 209, 0.28);
+      border-radius: 1.25rem;
+    }
+    .cap-card-01:hover {
+      border-color: rgba(217, 119, 36, 0.65);
+      transform: translateY(-3px);
+    }
+    .cap-card-01.is-selected {
+      background: linear-gradient(145deg, #FFFFFF 0%, #EEF2F6 62%, #FDEBD9 100%);
+      border: 2px solid #D97724;
+      box-shadow: 0 18px 38px -10px rgba(217, 119, 36, 0.36);
+      transform: translateY(-4px);
+    }
+
+    /* Card 02: Layered Metallic & Industrial Orange Roll-Forming Identity */
+    .cap-card-02 {
+      background: linear-gradient(160deg, rgba(197, 203, 209, 0.14) 0%, rgba(11, 31, 52, 0.92) 58%);
+      border: 1px solid rgba(197, 203, 209, 0.32);
+      border-radius: 0.5rem 1.5rem 0.5rem 1.5rem;
+    }
+    .cap-card-02:hover {
+      border-color: #D97724;
+      transform: translateY(-3px);
+    }
+    .cap-card-02.is-selected {
+      background: linear-gradient(145deg, #FFFFFF 0%, #EEF2F6 62%, #FDEBD9 100%);
+      border: 2px solid #D97724;
+      box-shadow: 0 18px 38px -10px rgba(217, 119, 36, 0.36);
+      transform: translateY(-4px);
+    }
+
+    /* Card 03: Framed Logistics & Protection Identity */
+    .cap-card-03 {
+      background: linear-gradient(180deg, rgba(16, 43, 70, 0.85) 0%, rgba(11, 31, 52, 0.96) 100%);
+      border: 1px solid rgba(197, 203, 209, 0.28);
+      border-radius: 1.25rem;
+    }
+    .cap-card-03:hover {
+      border-color: #D97724;
+      transform: translateY(-3px);
+    }
+    .cap-card-03.is-selected {
+      background: linear-gradient(145deg, #FFFFFF 0%, #EEF2F6 62%, #FDEBD9 100%);
+      border: 2px solid #D97724;
+      box-shadow: 0 18px 38px -10px rgba(217, 119, 36, 0.36);
+      transform: translateY(-4px);
+    }
+    /* One-by-One Slide Hide/Show for Industries We Serve Cards */
+    .industry-sector-card {
+      position: relative;
+      overflow: hidden;
+    }
+    .industry-sector-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #D97724, #F59E0B, #D97724);
+      transform: scaleX(0);
+      transform-origin: left center;
+    }
+
+    /* Energetic Modern Polish for Quality & Certifications Cards */
+    .cert-card-modern {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+    }
+    .cert-card-modern:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 34px -12px rgba(16, 43, 70, 0.16);
+    }
+
+    /* Honest, Premium & Energetic Interactive Click Polish */
+    @keyframes emiClickPulse {
+      0% { transform: scale(0.985); }
+      55% { transform: scale(1.012); }
+      100% { transform: scale(1); }
+    }
+    .emi-click-boost {
+      animation: emiClickPulse 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-showcase-card,
+    .why-pillar-card,
+    .cert-card-modern,
+    .industry-sector-card,
+    #missionCard,
+    #visionCard {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.3s ease;
+    }
+    .product-showcase-card:active,
+    .why-pillar-card:active,
+    .cert-card-modern:active,
+    .industry-sector-card:active,
+    #missionCard:active,
+    #visionCard:active,
+    button:active,
+    a[href]:active {
+      transform: scale(0.985);
+    }
+    .emi-ripple-spot {
+      position: fixed;
+      pointer-events: none;
+      width: 14px;
+      height: 14px;
+      margin-left: -7px;
+      margin-top: -7px;
+      border-radius: 9999px;
+      border: 2px solid rgba(217, 119, 36, 0.75);
+      background: radial-gradient(circle, rgba(217, 119, 36, 0.28) 0%, rgba(23, 74, 112, 0) 70%);
+      z-index: 9999;
+      animation: emiRippleExpand 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes emiRippleExpand {
+      0% { transform: scale(0.6); opacity: 0.95; }
+      100% { transform: scale(4.2); opacity: 0; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-item, .hero-slide, .hero-slide-bg, .hero-slide-content, .industry-sector-card {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
+      }
+      .hero-progress-active {
+        animation: none !important;
+        transform: scaleX(1) !important;
+      }
+    }
+
+    /* Click-to-Cycle Unique Non-Repeating Card Styles for Industries We Serve */
+    .industry-sector-card {
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background 0.32s ease, color 0.25s ease;
+    }
+    .industry-sector-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Responsive Popup & Touch Safeguards */
+    @keyframes popupEnter {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .emi-popup-panel {
+      animation: popupEnter 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    button, a, input, select, textarea {
+      touch-action: manipulation;
+    }
+    /* iPhone Safe-Area Support for Sticky Header, Modals & Mobile Quick Bar */
+    .safe-top-bar {
+      padding-top: max(0.5rem, env(safe-area-inset-top));
+    }
+    .safe-modal-pad {
+      padding-top: max(0.75rem, env(safe-area-inset-top));
+      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    }
+    .safe-bottom-bar {
+      padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+    }
+    /* Local audit fixes: preserve corporate palette and layout. */
+    /* Orange remains the brand accent; use dark text where contrast requires it. */
+    :is(a,button)[class~="bg-accent"][class~="text-white"],
+    :is(a,button)[class~="bg-accenthover"][class~="text-white"],
+    #allProductsDirectoryList li button[class~="hover:bg-accent"]:hover { color: #10243A; }
+    :is(a,button)[class~="bg-[#D97724]"][class~="text-white"],
+    :is(a,button)[class~="bg-[#D97724]"][class~="text-[#FFFFFF]"],
+    .cap-badge[class~="bg-[#D97724]"] { color: #10243A; }
+    :is(a,button)[class~="bg-emerald-600"][class~="text-white"] { background-color: #047857; }
+    :is(a,button)[class~="bg-emerald-600"][class~="text-white"]:hover { background-color: #065f46; }
+    /* Homepage gallery only: seamless, responsive horizontal photo carousel. */
+    #homeGalleryMarquee {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 5px 0 9px;
+    }
+    #homeGalleryMarquee::-webkit-scrollbar { display: none; }
+    #homeGalleryPreviewGrid {
+      position: relative;
+      display: flex;
+      width: 100%;
+      gap: 12px;
+      align-items: stretch;
+    }
+    #homeGalleryPreviewGrid > .home-gallery-marquee-card {
+      flex: 0 0 calc((100% - 12px) / 1.25);
+      min-width: 0;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    #homeGalleryPreviewGrid > .home-gallery-marquee-card:focus-visible {
+      outline-offset: -3px;
+    }
+    #homeGalleryMarqueeControls {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    #homeGalleryMarqueeControls button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      gap: 6px;
+      padding: 0 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #fff;
+      color: #0A1726;
+      font-weight: 700;
+      font-size: 12px;
+      transition: background-color .2s, border-color .2s, color .2s;
+    }
+    #homeGalleryMarqueeControls button:hover {
+      background: #102B46;
+      color: #fff;
+      border-color: #102B46;
+    }
+    #homeGalleryMarqueeControls button svg { width: 16px; height: 16px; }
+    @media (min-width: 540px) {
+      #homeGalleryPreviewGrid { gap: 16px; }
+      #homeGalleryPreviewGrid > .home-gallery-marquee-card {
+        flex-basis: calc((100% - 16px) / 2);
+      }
+    }
+    @media (min-width: 768px) {
+      #homeGalleryPreviewGrid > .home-gallery-marquee-card {
+        flex-basis: calc((100% - 32px) / 3);
+      }
+    }
+    @media (min-width: 1024px) {
+      #homeGalleryPreviewGrid > .home-gallery-marquee-card {
+        flex-basis: calc((100% - 48px) / 4);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #homeGalleryPreviewGrid img, #homeGalleryMarqueeControls button {
+        transition: none !important;
+      }
+    }
+    #home-gallery .tracking-widest.text-accent,
+    #industries .tracking-widest.text-accent,
+    #certifications [class~="text-[#D97724]"].tracking-widest,
+    #find-us .sm\:mb-12 > [class~="text-[#D97724]"].tracking-widest,
+    #company-intro .text-accent,
+    #products .tracking-widest.text-accent,
+    #products .tracking-wider.text-accent,
+    #allProductsDirectoryList li .text-accent,
+    #allProductsDirectoryList li .text-accenthover,
+    .why-pillar-card.active .why-pillar-num { color: #984607; }
+
+    :focus-visible { outline: 2px solid #E69A35; outline-offset: 3px; }
+    [role="dialog"] { overflow-y: auto; overscroll-behavior: contain; }
+    /* Fit open images inside the actual remaining viewer area, including short landscape screens. */
+    #productViewerMainImg, #lightboxMainImg {
+      max-height: min(68dvh, 100%);
+    }
+    #certModalImg {
+      max-height: min(78dvh, 100%);
+    }
+    @media (min-width: 640px) {
+      #productViewerMainImg, #lightboxMainImg {
+        max-height: min(76vh, 100%);
+      }
+    }
+    [role="dialog"] > div { max-width: 100%; }
+    #allProductsDirectoryList > div { min-width: 0; }
+    #allProductsDirectoryList li > div:first-child { overflow-wrap: anywhere; }
+    @media (min-width: 1024px) and (max-width: 1199px) {
+      header nav[aria-label="Primary Navigation"] { display: none; }
+      header > div > div > div.lg\:hidden { display: flex; }
+      #mobileMenu:not(.hidden) { display: block; }
+    }
+    @media (max-width: 639px) {
+      header #brandLogoContainer { max-width: min(42vw, 220px); }
+      header > div > div { gap: .5rem; }
+      #allProductsDirectoryList li { align-items: flex-start; }
+      #allProductsDirectoryList li button { min-height: 44px; }
+      .hero-slider-viewport { min-height: 540px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto !important; }
+      .hero-slide:not(.active) { opacity: 0 !important; }
+    }
+    .reveal-item:not(.is-visible) { visibility: visible; }
+
+    /* Photo-only cards, no crop in website display; preserve intrinsic aspect ratio. */
+    .product-showcase-card img, .dynamic-product-card img { object-fit: contain !important; background: #fff; }
+    .emi-product-photos { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+    .emi-product-photos[data-count="2"], .emi-product-photos[data-count="3"], .emi-product-photos[data-count="4"], .emi-product-photos[data-count="5"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .emi-product-photo { min-width:0; aspect-ratio: 4 / 3; border:1px solid #e2e8f0; background:#fff; border-radius:12px; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+    .emi-product-photo.hidden { display:none; }
+    .emi-product-photo img { width:100%; height:100%; object-fit:contain; display:block; cursor:zoom-in; }
+    .emi-product-photos[data-count="1"] .emi-product-photo { aspect-ratio:16 / 10; }
+    @media(min-width:640px) {
+      .emi-product-photos[data-count="3"], .emi-product-photos[data-count="4"], .emi-product-photos[data-count="5"] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    }
+    .emi-product-photos[data-count="5"] { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .emi-product-photos[data-count="5"] .emi-product-photo { grid-column:span 2; }
+    .emi-product-photos[data-count="5"] .emi-product-photo:nth-child(5) { grid-column:2 / span 2; }
+    @media(min-width:640px) {
+      .emi-product-photos[data-count="5"] { grid-template-columns:repeat(6,minmax(0,1fr)); }
+      .emi-product-photos[data-count="5"] .emi-product-photo:nth-child(4) { grid-column:2 / span 2; }
+      .emi-product-photos[data-count="5"] .emi-product-photo:nth-child(5) { grid-column:4 / span 2; }
+    }
+    #prodModalDesc, #prodModalBullets { overflow-wrap:anywhere; font-size: .9375rem; line-height:1.65; }
+    #prodModalBullets strong { color:#102B46; font-weight:650; }
+    #productDetailModal > div { max-width:min(44rem,100%); }
+    #productDetailModal > div > div:nth-child(2) { max-height:min(78dvh, calc(100dvh - 110px)); }
+    .reveal-item, .reveal-item.is-visible { opacity:1; transform:none; transition:none; }
+    .emi-reveal-pending { opacity:0; transform:translateY(14px); }
+    .emi-reveal-playing { animation:emiHomeReveal 520ms cubic-bezier(.22,1,.36,1) var(--emi-stagger,0ms) both; }
+    @keyframes emiHomeReveal { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+    @media(prefers-reduced-motion:reduce) { .emi-reveal-pending,.emi-reveal-playing { opacity:1!important;transform:none!important;animation:none!important; } }
+
+  
