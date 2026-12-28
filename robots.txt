@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://emi-website-create-images.vercel.app/sitemap.xml
