@@ -682,7 +682,7 @@
       "Tile Roof Panel": Object.freeze({
         title: "Tile Roof Panels",
         category: "Insulated Panels",
-        images: Object.freeze(["./images-products/product-10-6e0ceb3d52d2.webp", "./images-products/product-11-110bbd263223.webp"]),
+        images: Object.freeze(["./images-products/product-11-110bbd263223.webp"]),
         desc: "Insulated tile-profile roof panels combining traditional tile aesthetics with thermal insulation and weather protection.",
         bullets: Object.freeze([
           "Product Type: Insulated Tile Roof Panels",
@@ -2014,7 +2014,6 @@
       { url: './images-products/product-53-b45196228fa2.webp', caption: 'GRP Skylight Panel' },
       { url: './images-products/product-07-5e7786e3390a.webp', caption: 'Roof Sandwich Panel' },
       { url: './images-products/product-08-e7cba91ef4fd.webp', caption: 'Wall Sandwich Panel' },
-      { url: './images-products/product-10-6e0ceb3d52d2.webp', caption: 'Insulated Tile Roof Panel' },
       { url: './images-products/product-12-814626137c95.webp', caption: 'Tongue & Groove Wall Panel' },
       { url: './images-products/product-13-0074ff3e6cab.webp', caption: 'Concealed Fastener Wall Panel' },
       { url: './images-products/product-16-165d9428e22e.webp', caption: 'Cam Lock Wall Panel' },
